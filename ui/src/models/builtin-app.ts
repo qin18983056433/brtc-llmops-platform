@@ -16,6 +16,9 @@ export type GetBuiltinAppsResponse = BaseResponse<
     name: string
     icon: string
     description: string
+    source_url?: string
+    source_name?: string
+    source_license?: string
     model_config: {
       provider: string
       model: string

@@ -1,0 +1,28 @@
+Dify catalog integration
+
+Upstream: https://github.com/langgenius/dify
+Copyright 2025 LangGenius, Inc.
+License: DIFY-LICENSE.txt (modified Apache-2.0 with additional conditions).
+The seven application prompts are derived from api/constants/recommended_apps.json.
+Modified: translated UI labels, mapped form variables to conversational inputs,
+changed models, disabled dependencies on Dify tools, added safety/output instructions,
+and mapped the template fields into this project's BuiltinAppEntity schema.
+No Dify web UI, plugin daemon or workflow engine has been incorporated.
+The original Code Interpreter scenario is presented as a code explanation assistant;
+it does not execute code. Original workflow/knowledge-based templates were excluded.
+The upstream license includes restrictions concerning multi-tenant operation and
+Dify frontend branding; review the supplied terms before distributing/deploying
+these derived materials. This integration does not relicense the whole project.
+
+Official tools: https://github.com/langgenius/dify-official-plugins
+Copyright 2025 LangGenius, Inc.
+License: Apache-2.0; see PLUGINS-LICENSE.txt.
+Capabilities were adapted into new LangChain adapters rather than loading Dify
+Tool classes. Modified implementation: bounded AST arithmetic (not numexpr),
+restricted JSONPath, regex execution timeout, capped upstream responses, fixed API
+origins, no article scraping, and no Dify model-summary invocation.
+Only selected operations were ported; see catalog-manifest.json for exact mappings.
+All added SVG icons were created for this project; upstream branding was not copied.
+
+Pinned revisions and imported IDs: catalog-manifest.json.
+Rebuild: api/venv/Scripts/python.exe scripts/import-dify-catalog.py

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/7/19 20:46
-@Author  : thezehui@gmail.com
-@File    : current_time.py
-"""
 from datetime import datetime
 from typing import Any, Type
 

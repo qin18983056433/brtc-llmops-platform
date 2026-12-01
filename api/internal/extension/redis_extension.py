@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/16 15:37
-@Author  : thezehui@gmail.com
-@File    : redis_extension.py
-"""
 import redis
 from flask import Flask
 from redis.connection import Connection, SSLConnection
@@ -29,7 +24,9 @@ def init_app(app: Flask):
         "db": app.config.get("REDIS_DB", 0),
         "encoding": "utf-8",
         "encoding_errors": "strict",
-        "decode_responses": False
+        "decode_responses": False,
+        "socket_connect_timeout": 5,
+        "socket_timeout": 5,
     }, connection_class=connection_class)
 
     app.extensions["redis"] = redis_client

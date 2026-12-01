@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// @ts-ignore
 import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
@@ -79,7 +78,7 @@ const conversation = computed(() => {
     return newConversation.value
   } else if (selectedConversation.value !== '') {
     // 2.2 查询置顶会话数据，如果不为空则直接返回
-    let item = pinned_conversations.value.find((item) => item.id === selectedConversation.value)
+    const item = pinned_conversations.value.find((item) => item.id === selectedConversation.value)
     if (item) return item
 
     // 2.3 置顶会话查询不到数据，则查询非置顶数据
@@ -242,7 +241,7 @@ const handleSubmit = async () => {
     const event = event_response?.event
     const data = event_response?.data
     const event_id = data?.id
-    let agent_thoughts = messages.value[0].agent_thoughts
+    const agent_thoughts = messages.value[0].agent_thoughts
 
     // 11.8 初始化数据检测与赋值
     if (message_id.value === '' && data?.message_id) {

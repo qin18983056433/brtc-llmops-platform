@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/13 21:57
-@Author  : thezehui@gmail.com
-@File    : logging_extension.py
-"""
 import logging
 import os.path
 
@@ -18,6 +13,9 @@ def init_app(app: Flask):
     logging.getLogger().setLevel(
         logging.DEBUG if app.debug or os.getenv("FLASK_ENV") == "development" else logging.WARNING
     )
+    # Transport DEBUG logs contain full prompts and drown out application errors.
+    for name in ("openai", "httpx", "httpcore", "urllib3"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
     # 2.设置日志存储的文件夹，如果不存在则创建
     log_folder = os.path.join(os.getcwd(), "storage", "log")

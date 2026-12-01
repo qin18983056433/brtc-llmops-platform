@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/25 16:49
-@Author  : thezehui@gmail.com
-@File    : oauth_handler.py
-"""
 from dataclasses import dataclass
 
 from injector import inject
@@ -23,10 +18,7 @@ class OAuthHandler:
     def provider(self, provider_name: str):
         """根据传递的提供商名字获取授权认证重定向地址"""
         # 1.根据provider_name获取授权服务提供商
-        oauth = self.oauth_service.get_oauth_by_provider_name(provider_name)
-
-        # 2.调用函数获取授权地址
-        redirect_url = oauth.get_authorization_url()
+        redirect_url = self.oauth_service.authorization_url(provider_name)
 
         return success_json({"redirect_url": redirect_url})
 
@@ -38,6 +30,6 @@ class OAuthHandler:
             return validate_error_json(req.errors)
 
         # 2.调用服务登录账号
-        credential = self.oauth_service.oauth_login(provider_name, req.code.data)
+        credential = self.oauth_service.oauth_login(provider_name, req.code.data, req.state.data)
 
         return success_json(AuthorizeResp().dump(credential))

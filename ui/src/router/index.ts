@@ -10,6 +10,7 @@ const router = createRouter({
       path: '/',
       component: DefaultLayout,
       children: [
+        { path: 'tools', redirect: to => ({ path: '/store/tools', query: to.query }) },
         {
           path: '',
           redirect: 'home',

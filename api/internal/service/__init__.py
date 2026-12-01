@@ -1,78 +1,53 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-"""
-@Time    : 2024/3/29 10:44
-@Author  : thezehui@gmail.com
-@File    : __init__.py.py
-"""
-from .account_service import AccountService
-from .ai_service import AIService
-from .analysis_service import AnalysisService
-from .api_key_service import ApiKeyService
-from .api_tool_service import ApiToolService
-from .app_config_service import AppConfigService
-from .app_service import AppService
-from .assistant_agent_service import AssistantAgentService
-from .audio_service import AudioService
-from .base_service import BaseService
-from .builtin_app_service import BuiltinAppService
-from .builtin_tool_service import BuiltinToolService
-from .conversation_service import ConversationService
-from .cos_service import CosService
-from .dataset_service import DatasetService
-from .document_service import DocumentService
-from .embeddings_service import EmbeddingsService
-from .faiss_service import FaissService
-from .indexing_service import IndexingService
-from .jieba_service import JiebaService
-from .jwt_service import JwtService
-from .keyword_table_service import KeywordTableService
-from .language_model_service import LanguageModelService
-from .oauth_service import OAuthService
-from .openapi_service import OpenAPIService
-from .platform_service import PlatformService
-from .process_rule_service import ProcessRuleService
-from .retrieval_service import RetrievalService
-from .segment_service import SegmentService
-from .upload_file_service import UploadFileService
-from .vector_database_service import VectorDatabaseService
-from .web_app_service import WebAppService
-from .wechat_service import WechatService
-from .workflow_service import WorkflowService
+"""Public service exports, loaded on demand to avoid import-order cycles."""
+from importlib import import_module
 
-__all__ = [
-    "BaseService",
-    "AppService",
-    "VectorDatabaseService",
-    "BuiltinToolService",
-    "ApiToolService",
-    "CosService",
-    "UploadFileService",
-    "DatasetService",
-    "EmbeddingsService",
-    "JiebaService",
-    "DocumentService",
-    "IndexingService",
-    "ProcessRuleService",
-    "KeywordTableService",
-    "SegmentService",
-    "RetrievalService",
-    "ConversationService",
-    "JwtService",
-    "AccountService",
-    "OAuthService",
-    "AIService",
-    "ApiKeyService",
-    "AppConfigService",
-    "OpenAPIService",
-    "BuiltinAppService",
-    "WorkflowService",
-    "LanguageModelService",
-    "AssistantAgentService",
-    "FaissService",
-    "AnalysisService",
-    "WebAppService",
-    "AudioService",
-    "PlatformService",
-    "WechatService",
-]
+_EXPORTS = {
+    "AccountService": "account_service",
+    "AIService": "ai_service",
+    "AnalysisService": "analysis_service",
+    "ApiKeyService": "api_key_service",
+    "ApiToolService": "api_tool_service",
+    "AppConfigService": "app_config_service",
+    "AppService": "app_service",
+    "AssistantAgentService": "assistant_agent_service",
+    "AudioService": "audio_service",
+    "BaseService": "base_service",
+    "BuiltinAppService": "builtin_app_service",
+    "BuiltinToolService": "builtin_tool_service",
+    "ConversationService": "conversation_service",
+    "CosService": "cos_service",
+    "DatasetService": "dataset_service",
+    "DocumentService": "document_service",
+    "EmbeddingsService": "embeddings_service",
+    "FaissService": "faiss_service",
+    "IndexingService": "indexing_service",
+    "JiebaService": "jieba_service",
+    "JwtService": "jwt_service",
+    "KeywordTableService": "keyword_table_service",
+    "LanguageModelService": "language_model_service",
+    "OAuthService": "oauth_service",
+    "OpenAPIService": "openapi_service",
+    "PlatformService": "platform_service",
+    "ProcessRuleService": "process_rule_service",
+    "RetrievalService": "retrieval_service",
+    "SegmentService": "segment_service",
+    "UploadFileService": "upload_file_service",
+    "VectorDatabaseService": "vector_database_service",
+    "WebAppService": "web_app_service",
+    "WechatService": "wechat_service",
+    "WorkflowService": "workflow_service",
+}
+__all__ = list(_EXPORTS)
+
+
+def __getattr__(name):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    value = getattr(import_module(f".{module}", __name__), name)
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | set(__all__))

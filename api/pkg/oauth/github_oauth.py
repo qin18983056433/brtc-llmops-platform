@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/25 14:56
-@Author  : thezehui@gmail.com
-@File    : github_oauth.py
-"""
 import urllib.parse
 
 import requests
@@ -22,12 +17,14 @@ class GithubOAuth(OAuth):
     def get_provider(self) -> str:
         return "github"
 
-    def get_authorization_url(self) -> str:
+    def get_authorization_url(self, state: str = "") -> str:
         params = {
             "client_id": self.client_id,
             "redirect_uri": self.redirect_uri,
             "scope": "user:email",  # 只请求用户的基本信息
         }
+        if state:
+            params["state"] = state
         return f"{self._AUTHORIZE_URL}?{urllib.parse.urlencode(params)}"
 
     def get_access_token(self, code: str) -> str:
@@ -41,7 +38,7 @@ class GithubOAuth(OAuth):
         headers = {"Accept": "application/json"}
 
         # 2.发起post请求并获取相应的数据
-        resp = requests.post(self._ACCESS_TOKEN_URL, data=data, headers=headers)
+        resp = requests.post(self._ACCESS_TOKEN_URL, data=data, headers=headers, timeout=(10, 30))
         resp.raise_for_status()
         resp_json = resp.json()
 
@@ -54,32 +51,33 @@ class GithubOAuth(OAuth):
 
     def get_raw_user_info(self, token: str) -> dict:
         # 1.组装请求数据
-        headers = {"Authorization": f"token {token}"}
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
 
         # 2.发起get请求获取用户数据
-        resp = requests.get(self._USER_INFO_URL, headers=headers)
+        resp = requests.get(self._USER_INFO_URL, headers=headers, timeout=(10, 30))
         resp.raise_for_status()
         raw_info = resp.json()
 
         # 3.发起get请求获取用户邮箱
-        email_resp = requests.get(self._EMAIL_INFO_URL, headers=headers)
+        email_resp = requests.get(self._EMAIL_INFO_URL, headers=headers, timeout=(10, 30))
         email_resp.raise_for_status()
         email_info = email_resp.json()
 
         # 4.提取邮箱数据
-        primary_email = next((email for email in email_info if email.get("primary", None)), None)
-
-        return {**raw_info, "email": primary_email.get("email", None)}
+        verified_emails = [email for email in email_info if email.get("verified")]
+        primary_email = next((email for email in verified_emails if email.get("primary")),
+                             verified_emails[0] if verified_emails else {})
+        return {**raw_info, "email": primary_email.get("email")}
 
     def _transform_user_info(self, raw_info: dict) -> OAuthUserInfo:
         # 1.提取邮箱，如果不存在设置一个默认邮箱
         email = raw_info.get("email")
         if not email:
-            email = f"{raw_info.get('id')}+{raw_info.get('login')}@user.no-reply@github.com"
+            email = f"{raw_info.get('id')}+{raw_info.get('login')}@users.noreply.github.com"
 
         # 2.组装数据
         return OAuthUserInfo(
             id=str(raw_info.get("id")),
-            name=str(raw_info.get("name")),
+            name=str(raw_info.get("name") or raw_info.get("login") or "GitHub用户"),
             email=str(email),
         )

@@ -1,13 +1,23 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import moment from 'moment'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import McpServices from './components/McpServices.vue'
+import StoreCard from '@/components/StoreCard.vue'
+import StoreIcon from '@/components/StoreIcon.vue'
 import { apiPrefix, typeMap } from '@/config'
 import { useGetBuiltinTools, useGetCategories } from '@/hooks/use-builtin-tool'
 
 // 1.定义页面所需数据
 const { categories, loadCategories } = useGetCategories()
 const { loading: getBuiltinToolsLoading, builtin_tools, loadBuiltinTools } = useGetBuiltinTools()
-const category = ref<string>('all')
+const route = useRoute()
+const router = useRouter()
+const category = ref<string>(String(route.query.category || 'all'))
+watch(() => route.query.category, value => { category.value = String(value || 'all'); showIdx.value = -1 })
+function selectCategory(value: string) {
+  category.value = value
+  router.replace({ query: { ...route.query, category: value === 'all' ? undefined : value } })
+}
 const search_word = ref<string>('')
 const showIdx = ref<number>(-1)
 const filterBuiltinTools = computed(() => {
@@ -41,78 +51,56 @@ onMounted(() => {
           <div class="text-lg font-medium text-gray-900">插件广场</div>
         </div>
         <!-- 创建按钮 -->
-        <router-link :to="{ name: 'space-tools-list', query: { create_type: 'tool' } }">
+        <router-link v-if="category !== 'mcp'" :to="{ name: 'space-tools-list', query: { create_type: 'tool' } }">
           <a-button type="primary" class="rounded-lg">创建自定义插件</a-button>
         </router-link>
       </div>
       <!-- 插件分类+搜索框 -->
-      <div class="flex items-center justify-between mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <!-- 左侧分类 -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <a-button
             :type="category === 'all' ? 'secondary' : 'text'"
             class="rounded-lg !text-gray-700 px-3"
-            @click="category = 'all'"
+            @click="selectCategory('all')"
             >全部
           </a-button>
+          <a-button :type="category === 'mcp' ? 'secondary' : 'text'" class="rounded-lg !text-gray-700 px-3" @click="selectCategory('mcp')">MCP 服务</a-button>
           <a-button
             v-for="item in categories"
             :key="item.category"
             :type="category === item.category ? 'secondary' : 'text'"
             class="rounded-lg !text-gray-700 px-3"
-            @click="category = item.category"
+            @click="selectCategory(item.category)"
           >
             {{ item.name }}
           </a-button>
         </div>
         <!-- 右侧搜索 -->
         <a-input-search
+          v-if="category !== 'mcp'"
           v-model="search_word"
           placeholder="请输入插件名称"
           class="w-[240px] bg-white rounded-lg border-gray-300"
         />
       </div>
       <!-- 底部插件列表 -->
-      <a-row :gutter="[20, 20]" class="flex-1">
+      <mcp-services v-if="category === 'mcp'" />
+      <a-row v-else :gutter="[20, 20]" class="flex-1">
         <!-- 有数据的UI状态 -->
-        <a-col v-for="(builtinTool, idx) in filterBuiltinTools" :key="builtinTool.name" :span="6">
-          <a-card hoverable class="cursor-pointer rounded-lg" @click="showIdx = idx">
-            <!-- 顶部提供商名称 -->
-            <div class="flex items-center gap-3 mb-3">
-              <!-- 左侧图标 -->
-              <a-avatar
-                :size="40"
-                shape="square"
-                :style="{ backgroundColor: builtinTool.background }"
-              >
-                <img
-                  :src="`${apiPrefix}/builtin-tools/${builtinTool.name}/icon`"
-                  :alt="builtinTool.name"
-                />
-              </a-avatar>
-              <!-- 右侧工具信息 -->
-              <div class="flex flex-col">
-                <div class="text-base text-gray-900 font-bold">{{ builtinTool.label }}</div>
-                <div class="text-xs text-gray-500 line-clamp-1">
-                  提供商 {{ builtinTool.name }} · {{ builtinTool.tools.length }} 插件
-                </div>
-              </div>
-            </div>
-            <!-- 提供商的描述信息 -->
-            <div class="leading-[18px] text-gray-500 h-[72px] line-clamp-4 mb-2">
-              {{ builtinTool.description }}
-            </div>
-            <!-- 提供商的发布信息 -->
-            <div class="flex items-center gap-1.5">
-              <a-avatar :size="18" class="bg-blue-700">
-                <icon-user />
-              </a-avatar>
-              <div class="text-xs text-gray-400">
-                博睿 · 发布时间
-                {{ moment(builtinTool.created_at * 1000).format('MM-DD HH:mm') }}
-              </div>
-            </div>
-          </a-card>
+        <a-col v-for="(builtinTool, idx) in filterBuiltinTools" :key="builtinTool.name" :xs="24" :sm="12" :lg="8" :xl="6">
+          <store-card
+            :title="builtinTool.label"
+            :subtitle="builtinTool.name"
+            :description="builtinTool.description"
+            :icon="`${apiPrefix}/builtin-tools/${builtinTool.name}/icon`"
+            kind="tool"
+            :background="builtinTool.background"
+            :created-at="builtinTool.created_at"
+            @select="showIdx = Number(idx)"
+          >
+            <template #footer>{{ builtinTool.tools.length }} 个工具</template>
+          </store-card>
         </a-col>
         <!-- 没数据的UI状态 -->
         <a-col v-if="filterBuiltinTools.length === 0" :span="24">
@@ -136,16 +124,12 @@ onMounted(() => {
           <!-- 顶部提供商名称 -->
           <div class="flex items-center gap-3 mb-3">
             <!-- 左侧图标 -->
-            <a-avatar
-              :size="40"
-              shape="square"
-              :style="{ backgroundColor: filterBuiltinTools[showIdx].background }"
-            >
-              <img
-                :src="`${apiPrefix}/builtin-tools/${filterBuiltinTools[showIdx].name}/icon`"
-                :alt="filterBuiltinTools[showIdx].name"
-              />
-            </a-avatar>
+            <store-icon
+              :src="`${apiPrefix}/builtin-tools/${filterBuiltinTools[showIdx].name}/icon`"
+              :name="filterBuiltinTools[showIdx].label"
+              kind="tool"
+              :background="filterBuiltinTools[showIdx].background"
+            />
             <!-- 右侧工具信息 -->
             <div class="flex flex-col">
               <div class="text-base text-gray-900 font-bold">

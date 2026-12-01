@@ -1,0 +1,4 @@
+name: query_title
+label: 按标题检索论文
+description: 按标题或 DOI 查询文献元数据；无需密钥，需要网络。
+params: []

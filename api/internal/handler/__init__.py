@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/3/29 10:43
-@Author  : thezehui@gmail.com
-@File    : __init__.py.py
-"""
 from .account_handler import AccountHandler
 from .ai_handler import AIHandler
 from .analysis_handler import AnalysisHandler

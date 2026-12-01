@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/09/28 0:15
-@Author  : thezehui@gmail.com
-@File    : conversation_service.py
-"""
 import logging
 from dataclasses import dataclass
 from datetime import datetime
@@ -16,7 +11,7 @@ from flask import Flask, current_app
 from injector import inject
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from internal.lib.model_clients import utility_chat
 from sqlalchemy import desc
 from sqlalchemy.orm import joinedload
 
@@ -49,7 +44,7 @@ class ConversationService(BaseService):
         prompt = ChatPromptTemplate.from_template(SUMMARIZER_TEMPLATE)
 
         # 2.构建大语言模型实例，并且将大语言模型的温度调低，降低幻觉的概率
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.5)
+        llm = utility_chat()
 
         # 3.构建链应用
         summary_chain = prompt | llm | StrOutputParser()
@@ -72,7 +67,7 @@ class ConversationService(BaseService):
         ])
 
         # 2.构建大语言模型实例，并且将大语言模型的温度调低，降低幻觉的概率
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        llm = utility_chat()
         structured_llm = llm.with_structured_output(ConversationInfo)
 
         # 3.构建链应用
@@ -111,7 +106,7 @@ class ConversationService(BaseService):
         ])
 
         # 2.构建大语言模型实例，并且将大语言模型的温度调低，降低幻觉的概率
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+        llm = utility_chat()
         structured_llm = llm.with_structured_output(SuggestedQuestions)
 
         # 3.构建链应用
@@ -124,7 +119,7 @@ class ConversationService(BaseService):
         questions = []
         try:
             if suggested_questions and hasattr(suggested_questions, "questions"):
-                questions = suggested_questions.questions
+                questions = list(dict.fromkeys(q.strip()[:50] for q in suggested_questions.questions if q.strip()))
         except Exception as e:
             logging.exception(
                 "生成建议问题出错, suggested_questions: %(suggested_questions)s, 错误信息: %(error)s",
@@ -262,11 +257,11 @@ class ConversationService(BaseService):
             conversation = self.get(Conversation, conversation_id)
 
             # 2.计算会话新摘要信息
-            new_summary = self.summary(
-                query,
-                answer,
-                conversation.summary
-            )
+            try:
+                new_summary = self.summary(query, answer, conversation.summary)
+            except Exception:
+                logging.warning("后台会话摘要生成失败，保留原摘要", exc_info=True)
+                return
 
             # 3.更新会话的摘要信息
             self.update(
@@ -286,7 +281,11 @@ class ConversationService(BaseService):
             conversation = self.get(Conversation, conversation_id)
 
             # 2.计算获取新会话名字
-            new_conversation_name = self.generate_conversation_name(query)
+            try:
+                new_conversation_name = self.generate_conversation_name(query)
+            except Exception:
+                logging.warning("后台会话标题生成失败，保留原标题", exc_info=True)
+                return
 
             # 3.调用更新服务更新会话名称
             self.update(

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/01/19 23:53
-@Author  : thezehui@gmail.com
-@File    : wechat_handler.py
-"""
 from dataclasses import dataclass
 from uuid import UUID
 

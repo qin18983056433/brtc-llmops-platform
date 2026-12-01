@@ -1,25 +1,21 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/01 20:33
-@Author  : thezehui@gmail.com
-@File    : chat.py
-"""
-from typing import Tuple
-
-import tiktoken
-from langchain_community.chat_models.moonshot import MoonshotChat
-
-from internal.core.language_model.entities.model_entity import BaseLanguageModel
+import os
+from internal.core.language_model.providers.openai.chat import Chat as OpenAIChat
 
 
-class Chat(MoonshotChat, BaseLanguageModel):
+class Chat(OpenAIChat):
     """月之暗面聊天模型"""
 
-    def _get_encoding_model(self) -> Tuple[str, tiktoken.Encoding]:
-        """重写月之暗面获取编码模型名字+模型函数，该类继承OpenAI，词表模型可以使用gpt-3.5-turbo防止出错"""
-        # 1.将月之暗面的词表模型设置为gpt-3.5-turbo
-        model = "gpt-3.5-turbo"
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, api_key=os.getenv("MOONSHOT_API_KEY"),
+                         base_url=os.getenv("MOONSHOT_API_BASE", "https://api.moonshot.cn/v1"), **kwargs)
 
-        # 2.返回模型名字+编码器
-        return model, tiktoken.encoding_for_model(model)
+    @property
+    def _default_params(self):
+        params = super()._default_params
+        if self.model_name.startswith("kimi-k3"):
+            for name in ("temperature", "top_p", "presence_penalty", "frequency_penalty"):
+                params.pop(name, None)
+            params["reasoning_effort"] = self.reasoning_effort or "low"
+        return params

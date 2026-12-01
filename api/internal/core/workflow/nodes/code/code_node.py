@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/25 15:42
-@Author  : thezehui@gmail.com
-@File    : code_node.py
-"""
 import ast
 import time
 from typing import Optional
@@ -17,6 +12,7 @@ from internal.core.workflow.entities.workflow_entity import WorkflowState
 from internal.core.workflow.nodes import BaseNode
 from internal.core.workflow.utils.helper import extract_variables_from_state
 from internal.exception import FailException
+from internal.lib.code_runner import run_code
 from .code_entity import CodeNodeData
 
 
@@ -30,7 +26,7 @@ class CodeNode(BaseNode):
         start_at = time.perf_counter()
         inputs_dict = extract_variables_from_state(self.node_data.inputs, state)
 
-        # todo:2.执行Python代码，该方法目前可以执行任意的Python代码，所以非常危险，后期需要单独将这部分功能迁移到沙箱中或者指定容器中运行和项目分离
+        # Execute in a separate process; untrusted deployments need a real sandbox.
         result = self._execute_function(self.node_data.code, params=inputs_dict)
 
         # 3.检测函数的返回值是否为字典
@@ -96,13 +92,8 @@ class CodeNode(BaseNode):
                 raise FailException("代码中必须包含名为main的函数")
 
             # 10.代码通过AST校验，执行代码
-            local_vars = {}
-            exec(code, {}, local_vars)
-
-            # 11.调用并执行main函数
-            if "main" in local_vars and callable(local_vars["main"]):
-                return local_vars["main"](*args, **kwargs)
-            else:
-                raise FailException("main函数必须是一个可调用的函数")
+            return run_code(code, args, kwargs)
+        except FailException:
+            raise
         except Exception as e:
             raise FailException("Python代码执行出错")

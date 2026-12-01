@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/02/14 8:33
-@Author  : thezehui@gmail.com
-@File    : markdown_to_pptx.py
-"""
 import logging
 import os
 import tempfile
@@ -63,7 +58,7 @@ class PPTRenderer(mistune.HTMLRenderer):
             sub_title = slide.placeholders[1]
             title.text = text.strip()
             title.text_frame.paragraphs[0].font.name = self.font_name
-            sub_title.text = "由博睿LLMOps平台生成"
+            sub_title.text = "由LLMOps平台生成"
             self.current_slide = None
         else:
             # 4.内容页创建带有标题的空布局页面并更新当前页

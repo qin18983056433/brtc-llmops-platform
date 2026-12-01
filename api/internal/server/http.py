@@ -1,16 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/3/29 15:10
-@Author  : thezehui@gmail.com
-@File    : http.py
-"""
 import logging
 import os
 
 from flask import Flask
 from flask_cors import CORS
 from flask_login import LoginManager
+from werkzeug.exceptions import HTTPException
 from flask_migrate import Migrate
 from flask_weaviate import FlaskWeaviate
 
@@ -72,25 +68,20 @@ class Http(Flask):
 
         # 7.注册应用路由
         router.register_router(self)
+        self.add_url_rule("/health", endpoint="health", view_func=lambda: json(Response(data={"status": "ok"})))
 
     def _register_error_handler(self, error: Exception):
-        # 1.日志记录异常信息
-        logging.error("An error occurred: %(error)s", {"error": error}, exc_info=True)
-
         # 2.异常信息是不是我们的自定义异常，如果是可以提取message和code等信息
         if isinstance(error, CustomException):
+            logging.info("请求未完成: %s", error.message)
             return json(Response(
                 code=error.code,
                 message=error.message,
                 data=error.data if error.data is not None else {},
             ))
 
-        # 3.如果不是我们的自定义异常，则有可能是程序、数据库抛出的异常，也可以提取信息，设置为FAIL状态码
-        if self.debug or os.getenv("FLASK_ENV") == "development":
-            raise error
-        else:
-            return json(Response(
-                code=HttpCode.FAIL,
-                message=str(error),
-                data={},
-            ))
+        if isinstance(error, HTTPException):
+            code = {404: HttpCode.NOT_FOUND, 401: HttpCode.UNAUTHORIZED, 403: HttpCode.FORBIDDEN}.get(error.code, HttpCode.FAIL)
+            return json(Response(code=code, message=error.description), status=error.code)
+        logging.error("请求执行失败", exc_info=True)
+        return json(Response(code=HttpCode.FAIL, message="服务暂时不可用，请查看后台日志"), status=500)

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/7/19 17:13
-@Author  : thezehui@gmail.com
-@File    : provider_entity.py
-"""
 import os.path
 from typing import Any
 
@@ -23,6 +18,9 @@ class ProviderEntity(BaseModel):
     icon: str  # 图标地址
     background: str  # 图标的颜色
     category: str  # 分类信息
+    source_url: str = ""
+    source_name: str = ""
+    source_license: str = ""
     created_at: int = 0  # 提供商/工具的创建时间戳
 
 

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/20 15:53
-@Author  : thezehui@gmail.com
-@File    : builtin_app_schema.py
-"""
 from flask_wtf import FlaskForm
 from marshmallow import Schema, fields, pre_dump
 from wtforms import StringField
@@ -31,13 +26,16 @@ class GetBuiltinAppsResp(Schema):
     name = fields.String(dump_default="")
     icon = fields.String(dump_default="")
     description = fields.String(dump_default="")
+    source_url = fields.String(dump_default="")
+    source_name = fields.String(dump_default="")
+    source_license = fields.String(dump_default="")
     model_config = fields.Dict(dump_default={})
     created_at = fields.Integer(dump_default=0)
 
     @pre_dump
     def process_data(self, data: BuiltinAppEntity, **kwargs):
         return {
-            **data.model_dump(include={"id", "category", "name", "icon", "description", "created_at"}),
+            **data.model_dump(include={"id", "category", "name", "icon", "description", "created_at", "source_url", "source_name", "source_license"}),
             "model_config": {
                 "provider": data.language_model_config.get("provider", ""),
                 "model": data.language_model_config.get("model", ""),

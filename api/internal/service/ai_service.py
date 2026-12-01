@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/02 10:53
-@Author  : thezehui@gmail.com
-@File    : ai_service.py
-"""
 import json
 from dataclasses import dataclass
 from typing import Generator
@@ -13,7 +8,7 @@ from uuid import UUID
 from injector import inject
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
+from internal.lib.model_clients import utility_chat
 
 from internal.entity.ai_entity import OPTIMIZE_PROMPT_TEMPLATE
 from internal.exception import ForbiddenException
@@ -53,7 +48,7 @@ class AIService(BaseService):
         ])
 
         # 2.构建LLM
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.5)
+        llm = utility_chat()
 
         # 3.组装优化链
         optimize_chain = prompt_template | llm | StrOutputParser()

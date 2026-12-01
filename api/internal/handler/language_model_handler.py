@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/02 15:27
-@Author  : thezehui@gmail.com
-@File    : language_model_handler.py
-"""
 import io
 from dataclasses import dataclass
 

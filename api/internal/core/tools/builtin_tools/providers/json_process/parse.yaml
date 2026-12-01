@@ -1,0 +1,4 @@
+name: parse
+label: JSONPath 提取
+description: 提取 JSON 字段、数组下标和通配符路径；不支持脚本过滤器。
+params: []

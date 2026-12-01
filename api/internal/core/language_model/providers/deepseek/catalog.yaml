@@ -1,0 +1,62 @@
+verified_on: '2026-11-30'
+scope: public text/chat models; account availability varies
+models:
+- model: deepseek-flash
+  label: deepseek-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 1000000
+  max_output_tokens: 384000
+  attributes:
+    model: deepseek-flash
+    extra_body:
+      thinking:
+        type: disabled
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: 384000
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    limits_verified: true
+    pricing_verified: true
+    pricing:
+      input: 0.3
+      output: 1.2
+      unit: 1.0e-06
+      currency: USD
+- model: deepseek-v4-pro
+  label: deepseek-v4-pro
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 1000000
+  max_output_tokens: 384000
+  attributes:
+    model: deepseek-v4-pro
+    extra_body:
+      thinking:
+        type: disabled
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: 384000
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://api-docs.deepseek.com/quick_start/pricing/
+    limits_verified: true
+    pricing_verified: true
+    pricing:
+      input: 1.32
+      output: 3.96
+      unit: 1.0e-06
+      currency: USD

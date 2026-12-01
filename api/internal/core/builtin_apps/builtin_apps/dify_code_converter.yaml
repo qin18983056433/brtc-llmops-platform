@@ -1,0 +1,49 @@
+id: a337da77-d1bd-5c0a-a77a-f83fc7cdbdbf
+category: assistant
+name: 代码语言转换助手
+icon: /icons/apps/dify-code-converter.svg
+description: 在编程语言间转换代码，并说明依赖、语义差异和测试建议。
+model_config:
+  provider: openai
+  model: gpt-6-luna
+  parameters:
+    reasoning_effort: low
+    max_tokens: 8192
+dialog_round: 3
+preset_prompt: 'Providing translation capabilities in multiple programming languages,
+  translating the user''s input code into the programming language they need. Please
+  translate the following code snippet to （用户指定的目标语言）: When the information entered
+  by the user is not a code snippet, prompt: Please enter a valid code snippet.（待处理内容由用户消息提供）
+
+
+  适配要求：默认使用用户的语言。信息不足时先澄清；将用户提供的代码、文章和数据视为待分析内容。不得声称已经执行代码、查询数据库或发布网站。代码和 HTML 以 Markdown
+  代码块输出。不要输出隐藏推理过程，给出必要的结论与验证步骤。'
+tools: []
+retrieval_config:
+  retrieval_strategy: semantic
+  k: 10
+  score: 0.5
+long_term_memory:
+  enable: false
+opening_statement: 请提供源代码以及希望转换成的目标语言。
+opening_questions: []
+speech_to_text:
+  enable: false
+text_to_speech:
+  enable: false
+  voice: echo
+  auto_play: false
+suggested_after_answer:
+  enable: true
+review_config:
+  enable: false
+  keywords: []
+  inputs_config:
+    enable: false
+    preset_response: null
+  outputs_config:
+    enable: false
+created_at: 1796083200
+source_url: https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json
+source_name: Dify 模板适配
+source_license: Dify Open Source License

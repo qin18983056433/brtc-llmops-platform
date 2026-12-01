@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/4/1 14:50
-@Author  : thezehui@gmail.com
-@File    : config.py
-"""
 import os
 from typing import Any
 
@@ -61,3 +56,4 @@ class Config:
 
         # 辅助Agent应用id标识
         self.ASSISTANT_AGENT_ID = _get_env("ASSISTANT_AGENT_ID")
+        self.ASSISTANT_AGENT_MODEL = _get_env("ASSISTANT_AGENT_MODEL")

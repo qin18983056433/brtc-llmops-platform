@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/4/6 15:28
-@Author  : thezehui@gmail.com
-@File    : app_service.py
-"""
 import io
+import os
+import logging
 import json
 from dataclasses import dataclass
 from datetime import datetime
@@ -15,11 +12,11 @@ from uuid import UUID
 import requests
 from flask import current_app
 from injector import inject
-from langchain_community.utilities.dalle_image_generator import DallEAPIWrapper
+from internal.lib.model_clients import generate_image_bytes
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnableParallel
-from langchain_openai import ChatOpenAI
+from internal.lib.model_clients import utility_chat
 from redis import Redis
 from sqlalchemy import func, desc
 from sqlalchemy.orm import joinedload
@@ -88,15 +85,19 @@ class AppService(BaseService):
     def auto_create_app(self, name: str, description: str, account_id: UUID) -> None:
         """根据传递的应用名称、描述、账号id利用AI创建一个Agent智能体"""
         # 1.创建LLM，用于生成icon提示与预设提示词
-        llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.8)
+        llm = utility_chat()
 
-        # 2.创建DallEApiWrapper包装器
-        dalle_api_wrapper = DallEAPIWrapper(model="dall-e-3", size="1024x1024")
+        def optional_icon(prompt: str):
+            try:
+                return generate_image_bytes(prompt)
+            except Exception:
+                logging.warning("应用图标生成失败，使用默认图标", exc_info=True)
+                return None
 
         # 3.构建生成icon链
         generate_icon_chain = ChatPromptTemplate.from_template(
             GENERATE_ICON_PROMPT_TEMPLATE
-        ) | llm | StrOutputParser() | dalle_api_wrapper.run
+        ) | llm | StrOutputParser() | optional_icon
 
         # 4.生成预设prompt链
         generate_preset_prompt_chain = ChatPromptTemplate.from_messages([
@@ -111,19 +112,18 @@ class AppService(BaseService):
         })
         app_config = generate_app_config_chain.invoke({"name": name, "description": description})
 
-        # 6.将图片下载到本地后上传到腾讯云cos中
-        icon_response = requests.get(app_config.get("icon"))
-        if icon_response.status_code == 200:
-            icon_content = icon_response.content
-        else:
-            raise FailException("生成应用icon图标出错")
-        account = self.db.session.query(Account).get(account_id)
-        upload_file = self.cos_service.upload_file(
-            FileStorage(io.BytesIO(icon_content), filename="icon.png"),
-            True,
-            account,
-        )
-        icon = self.cos_service.get_file_url(upload_file.key)
+        # Image generation/storage is optional and must not discard a valid app.
+        icon = os.getenv("DEFAULT_APP_ICON", "/favicon.webp")
+        icon_content = app_config.get("icon")
+        if icon_content:
+            try:
+                account = self.db.session.get(Account, account_id)
+                upload_file = self.cos_service.upload_file(
+                    FileStorage(io.BytesIO(icon_content), filename="icon.png"), True, account,
+                )
+                icon = self.cos_service.get_file_url(upload_file.key)
+            except Exception:
+                logging.warning("应用图标存储失败，使用默认图标", exc_info=True)
 
         # 7.开启数据库自动提交上下文
         with self.db.auto_commit():
@@ -606,7 +606,7 @@ class AppService(BaseService):
                 "message_id": str(message.id),
                 "task_id": str(agent_thought.task_id),
             }
-            yield f"event: {agent_thought.event}\ndata:{json.dumps(data)}\n\n"
+            yield f"event: {agent_thought.event.value}\ndata:{json.dumps(data)}\n\n"
 
         # 22.将消息以及推理过程添加到数据库
         self.conversation_service.save_agent_thoughts(

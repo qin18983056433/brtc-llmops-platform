@@ -1,5 +1,9 @@
-# 使用unstructure:0.13.7作为基础镜像(Python 3.10.13, 操作系统为Centos)
-FROM downloads.unstructured.io/unstructured-io/unstructured:0.13.7 AS base
+# Optional document image: native readers plus LibreOffice for legacy .doc.
+# The historical filename is retained; this image does not provide OCR.
+FROM python:3.11-slim-bookworm AS base
+
+RUN apt-get update && apt-get install -y --no-install-recommends libreoffice-writer \
+    && rm -rf /var/lib/apt/lists/*
 
 # 将requirements.txt拷贝到根目录下
 COPY requirements.txt .
@@ -28,9 +32,6 @@ ENV TZ Asia/Shanghai
 
 # 拷贝第三方依赖包+源码文件
 COPY . /app/api
-
-# 设置环境变量确保可执行文件路径在PATH中
-ENV PATH="/home/notebook-user/.local/bin:${PATH}"
 
 # 拷贝运行脚本并设置权限
 COPY docker/entrypoint.sh /entrypoint.sh

@@ -629,7 +629,7 @@ onMounted(() => {
                   <a-button
                     size="mini"
                     class="hidden group-hover:block rounded px-1.5 flex-shrink-0"
-                    @click="async () => await handleSelectTool(builtin_tool_idx, tool_idx)"
+                    @click="async () => await handleSelectTool(Number(builtin_tool_idx), Number(tool_idx))"
                   >
                     <template #icon>
                       <icon-plus />
@@ -677,7 +677,7 @@ onMounted(() => {
                       size="mini"
                       class="hidden group-hover:block rounded px-1.5 flex-shrink-0"
                       @click="
-                        async () => await handleSelectTool(Number(api_tool_provider_idx), tool_idx)
+                        async () => await handleSelectTool(Number(api_tool_provider_idx), Number(tool_idx))
                       "
                     >
                       <template #icon>

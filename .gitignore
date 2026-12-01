@@ -15,22 +15,21 @@ api/venv/
 api/test/storage/
 api/.env
 
-# Local environment variables
-.env
-.env.*
-!.env.example
-!*.env.example
-
 # UI相关
 ui/node_modules/
 ui/dist/
 
 # Docker容器相关
 docker/volumes/
-
-# Local TLS certificates and private keys
-docker/nginx/ssl/*.crt
+# Local deployment secrets and TLS material
+docker/.env
 docker/nginx/ssl/*.key
+docker/nginx/ssl/*.crt
 docker/nginx/ssl/*.pem
+
+# Local environment variants
+.env.*
+!.env.example
+!*.env.example
 docker/nginx/ssl/*.p12
 docker/nginx/ssl/*.pfx

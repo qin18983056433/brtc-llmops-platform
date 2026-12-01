@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/01 15:53
-@Author  : thezehui@gmail.com
-@File    : function_call_agent.py
-"""
 import json
 import logging
 import re
@@ -101,7 +96,7 @@ class FunctionCallAgent(BaseAgent):
 
         # 2.构建预设消息列表，并将preset_prompt+long_term_memory填充到系统消息中
         preset_messages = [
-            SystemMessage(AGENT_SYSTEM_PROMPT_TEMPLATE.format(
+            SystemMessage(self.agent_config.system_prompt.format(
                 preset_prompt=self.agent_config.preset_prompt,
                 long_term_memory=long_term_memory,
             ))
@@ -132,8 +127,10 @@ class FunctionCallAgent(BaseAgent):
 
     def _llm_node(self, state: AgentState) -> AgentState:
         """大语言模型节点"""
+        if self.agent_queue_manager._is_stopped(state["task_id"]):
+            return {"messages": []}
         # 1.检测当前Agent迭代次数是否符合需求
-        if state["iteration_count"] > self.agent_config.max_iteration_count:
+        if state["iteration_count"] >= self.agent_config.max_iteration_count:
             self.agent_queue_manager.publish(
                 state["task_id"],
                 AgentThought(
@@ -174,6 +171,11 @@ class FunctionCallAgent(BaseAgent):
         generation_type = ""
         try:
             for chunk in llm.stream(state["messages"]):
+                if self.agent_queue_manager._is_stopped(state["task_id"]):
+                    self.agent_queue_manager.publish(state["task_id"], AgentThought(
+                        id=uuid.uuid4(), task_id=state["task_id"], event=QueueEvent.STOP,
+                    ))
+                    return {"messages": []}
                 if is_first_chunk:
                     gathered = chunk
                     is_first_chunk = False
@@ -181,11 +183,10 @@ class FunctionCallAgent(BaseAgent):
                     gathered += chunk
 
                 # 5.检测生成类型是工具参数还是文本生成
-                if not generation_type:
-                    if chunk.tool_calls:
-                        generation_type = "thought"
-                    elif chunk.content:
-                        generation_type = "message"
+                if chunk.tool_calls:
+                    generation_type = "thought"
+                elif not generation_type and chunk.content:
+                    generation_type = "message"
 
                 # 6.如果生成的是消息则提交智能体消息事件
                 if generation_type == "message":
@@ -290,6 +291,8 @@ class FunctionCallAgent(BaseAgent):
         # 3.循环执行工具组装工具消息
         messages = []
         for tool_call in tool_calls:
+            if self.agent_queue_manager._is_stopped(state["task_id"]):
+                break
             # 4.创建智能体动作事件id并记录开始时间
             id = uuid.uuid4()
             start_at = time.perf_counter()
@@ -327,9 +330,10 @@ class FunctionCallAgent(BaseAgent):
 
         return {"messages": messages}
 
-    @classmethod
-    def _tools_condition(cls, state: AgentState) -> Literal["tools", "__end__"]:
+    def _tools_condition(self, state: AgentState) -> Literal["tools", "__end__"]:
         """检测下一个节点是执行tools节点，还是直接结束"""
+        if self.agent_queue_manager._is_stopped(state["task_id"]):
+            return END
         # 1.提取状态中的最后一条消息(AI消息)
         messages = state["messages"]
         ai_message = messages[-1]

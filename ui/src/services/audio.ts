@@ -17,6 +17,7 @@ export const audioToText = (file: Blob) => {
 export const messageToAudio = (
   message_id: string,
   onData: (event_response: Record<string, any>) => void,
+  signal?: AbortSignal,
 ) => {
-  return ssePost(`/audio/message-to-audio`, { body: { message_id } }, onData)
+  return ssePost(`/audio/message-to-audio`, { body: { message_id }, signal }, onData)
 }

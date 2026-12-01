@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/01 11:11
-@Author  : thezehui@gmail.com
-@File    : provider_entity.py
-"""
 import os.path
 from typing import Union, Type, Any, Optional
 
@@ -46,7 +41,7 @@ class Provider(BaseModel):
             # 3.将类型的第一个字符转换成大写，其他不变，并构建类映射
             symbol_name = model_type[0].upper() + model_type[1:]
             provider["model_class_map"][model_type] = dynamic_import(
-                f"internal.core.language_model.providers.{provider_entity.name}.{model_type}",
+                f"internal.core.language_model.providers.{provider_entity.name}.{model_type.value}",
                 symbol_name
             )
 
@@ -62,13 +57,26 @@ class Provider(BaseModel):
         if not isinstance(positions_yaml_data, list):
             raise FailException("positions.yaml数据格式错误")
 
-        # 6.循环读取位置中的模型名字
+        # Existing files remain addressable for saved app configurations.
+        catalog_path = os.path.join(provider_path, "catalog.yaml")
+        catalog = None
+        if os.path.exists(catalog_path):
+            with open(catalog_path, encoding="utf-8") as f:
+                catalog = yaml.safe_load(f)
+        model_configs = []
         for model_name in positions_yaml_data:
             # 7.组装每一个模型的详细信息
             model_yaml_path = os.path.join(provider_path, f"{model_name}.yaml")
             with open(model_yaml_path, encoding="utf-8") as f:
                 model_yaml_data = yaml.safe_load(f)
+            if catalog is not None:
+                model_yaml_data.setdefault("metadata", {})["catalog_status"] = "legacy"
+            model_configs.append(model_yaml_data)
 
+        if catalog is not None:
+            model_configs.extend(catalog["models"])
+
+        for model_yaml_data in model_configs:
             # 8.循环读取模型中的parameters参数
             yaml_parameters = model_yaml_data.get("parameters")
             parameters = []
@@ -86,7 +94,7 @@ class Provider(BaseModel):
 
             # 12.修改对应模板的yaml数据，并创建ModelEntity随后传递给provider
             model_yaml_data["parameters"] = parameters
-            provider["model_entity_map"][model_name] = ModelEntity(**model_yaml_data)
+            provider["model_entity_map"][model_yaml_data["model"]] = ModelEntity(**model_yaml_data)
 
         return provider
 
@@ -106,4 +114,5 @@ class Provider(BaseModel):
 
     def get_model_entities(self) -> list[ModelEntity]:
         """获取该服务提供者的所有模型实体列表信息"""
-        return list(self.model_entity_map.values())
+        return [model for model in self.model_entity_map.values()
+                if model.metadata.get("catalog_status", "active") == "active"]

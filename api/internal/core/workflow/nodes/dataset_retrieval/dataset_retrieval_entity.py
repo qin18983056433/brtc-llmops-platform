@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/25 13:49
-@Author  : thezehui@gmail.com
-@File    : dataset_retrieval_entity.py
-"""
 from uuid import UUID
 
 from langchain_core.pydantic_v1 import BaseModel, Field, validator

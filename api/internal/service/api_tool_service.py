@@ -1,17 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/1 10:21
-@Author  : thezehui@gmail.com
-@File    : api_tool_service.py
-"""
 import json
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
 from injector import inject
-from sqlalchemy import desc
+from sqlalchemy import desc, and_
 
 from internal.core.tools.api_tools.entities import OpenAPISchema
 from internal.core.tools.api_tools.providers import ApiProviderManager
@@ -48,6 +43,10 @@ class ApiToolService(BaseService):
         api_tool_provider = self.get(ApiToolProvider, provider_id)
         if api_tool_provider is None or api_tool_provider.account_id != account.id:
             raise ValidateErrorException("该工具提供者不存在")
+
+        from .mcp_service import metadata
+        if metadata(api_tool_provider):
+            raise ValidateErrorException("请通过 MCP 服务管理页面编辑该服务")
 
         # 2.校验openapi_schema数据
         openapi_schema = self.parse_openapi_schema(req.openapi_schema.data)
@@ -104,6 +103,13 @@ class ApiToolService(BaseService):
 
         # 2.构建筛选器
         filters = [ApiToolProvider.account_id == account.id]
+        from .mcp_service import MARKER
+        if req.category.data == "api":
+            filters.append(~ApiToolProvider.openapi_schema.contains(MARKER))
+        else:
+            filters.append(~and_(ApiToolProvider.openapi_schema.contains(MARKER),
+                                 ApiToolProvider.openapi_schema.contains('"enabled": false')))
+
         if req.search_word.data:
             filters.append(ApiToolProvider.name.ilike(f"%{req.search_word.data}%"))
 
@@ -135,6 +141,9 @@ class ApiToolService(BaseService):
         if api_tool_provider is None or api_tool_provider.account_id != account.id:
             raise NotFoundException("该工具提供者不存在")
 
+        from .mcp_service import metadata
+        if metadata(api_tool_provider):
+            raise ValidateErrorException("请通过 MCP 服务管理页面查看该服务配置")
         return api_tool_provider
 
     def create_api_tool(self, req: CreateApiToolReq, account: Account) -> None:

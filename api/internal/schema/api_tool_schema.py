@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/1 10:18
-@Author  : thezehui@gmail.com
-@File    : api_tool_schema.py
-"""
 from flask_wtf import FlaskForm
 from marshmallow import Schema, fields, pre_dump
 from wtforms import StringField, ValidationError
@@ -24,6 +19,7 @@ class ValidateOpenAPISchemaReq(FlaskForm):
 
 class GetApiToolProvidersWithPageReq(PaginatorReq):
     """获取API工具提供者分页列表请求"""
+    category = StringField("category", default="all")
     search_word = StringField("search_word", validators=[
         Optional()
     ])
@@ -128,6 +124,7 @@ class GetApiToolResp(Schema):
 
 class GetApiToolProvidersWithPageResp(Schema):
     """获取API工具提供者分页列表数据响应"""
+    is_mcp = fields.Boolean(dump_default=False)
     id = fields.UUID()
     name = fields.String()
     icon = fields.String()
@@ -138,8 +135,10 @@ class GetApiToolProvidersWithPageResp(Schema):
 
     @pre_dump
     def process_data(self, data: ApiToolProvider, **kwargs):
+        from internal.service.mcp_service import metadata
         tools = data.tools
         return {
+            "is_mcp": bool(metadata(data)),
             "id": data.id,
             "name": data.name,
             "icon": data.icon,

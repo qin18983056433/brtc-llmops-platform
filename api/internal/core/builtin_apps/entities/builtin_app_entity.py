@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/20 13:29
-@Author  : thezehui@gmail.com
-@File    : builtin_app_entity.py
-"""
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -19,6 +14,9 @@ class BuiltinAppEntity(BaseModel):
     name: str = Field(default="")
     icon: str = Field(default="")
     description: str = Field(default="")
+    source_url: str = ""
+    source_name: str = ""
+    source_license: str = ""
     language_model_config: dict[str, Any] = Field(default_factory=lambda: DEFAULT_APP_CONFIG.get("model_config"))
     dialog_round: int = Field(default=DEFAULT_APP_CONFIG.get("dialog_round"))
     preset_prompt: str = Field(default=DEFAULT_APP_CONFIG.get("preset_prompt"))

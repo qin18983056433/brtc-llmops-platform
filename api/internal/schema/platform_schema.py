@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/01/18 10:18
-@Author  : thezehui@gmail.com
-@File    : platform_schema.py
-"""
 import os
 
 from flask_wtf import FlaskForm

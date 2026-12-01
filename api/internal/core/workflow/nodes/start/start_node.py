@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/25 22:49
-@Author  : thezehui@gmail.com
-@File    : start_node.py
-"""
 import time
 from typing import Optional
 

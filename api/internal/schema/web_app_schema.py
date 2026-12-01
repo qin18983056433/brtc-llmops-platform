@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/10 22:09
-@Author  : thezehui@gmail.com
-@File    : web_app_schema.py
-"""
 from urllib.parse import urlparse
 
 from flask_wtf import FlaskForm

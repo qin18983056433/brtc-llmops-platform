@@ -1,16 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/7/19 21:11
-@Author  : thezehui@gmail.com
-@File    : dalle3.py
-"""
-from langchain_community.tools.openai_dalle_image_generation import OpenAIDALLEImageGenerationTool
-from langchain_community.utilities.dalle_image_generator import DallEAPIWrapper
+from datetime import datetime
+from uuid import uuid4
 from langchain_core.pydantic_v1 import BaseModel, Field
-from langchain_core.tools import BaseTool
+from langchain_core.tools import BaseTool, StructuredTool
 
 from internal.lib.helper import add_attribute
+from internal.lib.model_clients import generate_image_bytes
 
 
 class Dalle3ArgsSchema(BaseModel):
@@ -19,8 +15,14 @@ class Dalle3ArgsSchema(BaseModel):
 
 @add_attribute("args_schema", Dalle3ArgsSchema)
 def dalle3(**kwargs) -> BaseTool:
-    """返回dalle3绘图的LangChain工具"""
-    return OpenAIDALLEImageGenerationTool(
-        api_wrapper=DallEAPIWrapper(model="dall-e-3", **kwargs),
-        args_schema=Dalle3ArgsSchema,
-    )
+    """Keep the saved dalle3 tool ID while using the configured GPT Image API."""
+    def generate(query: str) -> str:
+        from internal.service.cos_service import CosService
+        image = generate_image_bytes(query, size=kwargs.get("size", "1024x1024"),
+                                     style=kwargs.get("style", "natural"))
+        key = f"generated/{datetime.now():%Y/%m/%d}/{uuid4()}.png"
+        CosService.get_client().put_object(CosService.get_bucket(), image, key)
+        return CosService.get_file_url(key)
+
+    return StructuredTool.from_function(generate, name="dalle3", args_schema=Dalle3ArgsSchema,
+                                        description="根据文字描述生成图片，返回可访问的图片 URL。")

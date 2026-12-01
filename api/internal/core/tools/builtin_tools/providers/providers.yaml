@@ -2,48 +2,108 @@
   label: Google
   description: 谷歌服务提供商，涵盖了谷歌搜索等工具。
   icon: icon.svg
-  background: "#E5E7EB"
+  background: '#E5E7EB'
   category: search
   created_at: 1722498386
 - name: time
   label: 时间
   description: 一个用于获取当前时间的工具
   icon: icon.svg
-  background: "#E5E7EB"
+  background: '#E5E7EB'
   category: tool
   created_at: 1722498386
 - name: duckduckgo
   label: DuckDuckGo
   description: 一个注重隐私的搜索引擎。
   icon: icon.svg
-  background: "#FFFFFF"
+  background: '#FFFFFF'
   category: search
   created_at: 1722498386
 - name: dalle
-  label: DALLE
-  description: DALLE是一个文生图工具。
+  label: GPT Image
+  description: 通过当前配置的 GPT Image API 生成图片，兼容历史 DALLE 工具配置。
   icon: icon.png
-  background: "#E5E7EB"
+  background: '#E5E7EB'
   category: image
   created_at: 1722498386
 - name: gaode
   label: 高德工具包
   description: 内置了高德天气预报和ip查询功能。
   icon: icon.png
-  background: "#E5E7EB"
+  background: '#E5E7EB'
   category: tool
   created_at: 1722498386
 - name: wikipedia
   label: 维基百科
   description: 维基百科是一个由全世界的志愿者创建和编辑的免费在线百科全书。
   icon: icon.svg
-  background: "#FFFFFF"
+  background: '#FFFFFF'
   category: other
   created_at: 1722498386
 - name: pptx
   label: PPT工具包
   description: 这是一个PPT处理工具包，可以将特定内容生成PPT文档。
   icon: icon.png
-  background: "#FFFFFF"
+  background: '#FFFFFF'
   category: tool
   created_at: 1722498386
+- name: maths
+  label: 数学计算
+  description: 仅支持有限算术表达式，不执行任意代码。
+  category: tool
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/maths
+  source_license: Apache-2.0
+- name: json_process
+  label: JSON 处理
+  description: 提取 JSON 字段、数组下标和通配符路径；不支持脚本过滤器。
+  category: tool
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/json_process
+  source_license: Apache-2.0
+- name: regex
+  label: 正则提取
+  description: 带执行超时和结果数量限制的正则文本提取。
+  category: tool
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/regex
+  source_license: Apache-2.0
+- name: arxiv
+  label: arXiv 论文
+  description: 搜索 arXiv 论文标题、摘要与原始链接；无需密钥，需要网络。
+  category: search
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/arxiv
+  source_license: Apache-2.0
+- name: crossref
+  label: Crossref 学术检索
+  description: 按标题或 DOI 查询文献元数据；无需密钥，需要网络。
+  category: search
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/crossref
+  source_license: Apache-2.0
+- name: hackernews
+  label: Hacker News
+  description: 获取热门科技新闻和故事元数据，不抓取新闻正文；无需密钥。
+  category: search
+  icon: icon.svg
+  background: '#EEF2FF'
+  created_at: 1796083200
+  source_name: Dify 插件适配
+  source_url: https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/hackernews
+  source_license: Apache-2.0

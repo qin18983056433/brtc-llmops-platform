@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/7/27 14:50
-@Author  : thezehui@gmail.com
-@File    : builtin_tool_service.py
-"""
 import mimetypes
 import os.path
 from dataclasses import dataclass
@@ -106,6 +101,9 @@ class BuiltinToolService:
 
         # 6.读取icon的类型
         mimetype, _ = mimetypes.guess_type(icon_path)
+        # Windows registry can incorrectly map SVG to image/svg.
+        if icon_path.lower().endswith(".svg"):
+            mimetype = "image/svg+xml"
         mimetype = mimetype or "application/octet-stream"
 
         # 7.读取icon的字节数据
@@ -132,6 +130,9 @@ class BuiltinToolService:
                     "name": field_name,
                     "description": model_field.field_info.description or "",
                     "required": model_field.required,
-                    "type": model_field.outer_type_.__name__,
+                    "type": next((base.__name__ for base in (bool, int, float, str)
+                                  if isinstance(model_field.outer_type_, type)
+                                  and issubclass(model_field.outer_type_, base)),
+                                 model_field.outer_type_.__name__),
                 })
         return inputs

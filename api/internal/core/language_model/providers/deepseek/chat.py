@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/02/01 2:40
-@Author  : thezehui@gmail.com
-@File    : chat.py
-"""
 import os
 from typing import Tuple
 

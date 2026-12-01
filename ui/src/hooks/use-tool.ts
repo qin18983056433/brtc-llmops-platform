@@ -49,7 +49,7 @@ export const useGetApiTool = () => {
   return { loading, api_tool, loadApiTool }
 }
 
-export const useGetApiToolProvidersWithPage = () => {
+export const useGetApiToolProvidersWithPage = (category: string = 'all') => {
   // 1.定义hooks所需数据
   const loading = ref(false)
   const api_tool_providers = ref<Record<string, any>>([])
@@ -79,6 +79,7 @@ export const useGetApiToolProvidersWithPage = () => {
         paginator.value.current_page,
         paginator.value.page_size,
         search_word,
+        category,
       )
       const data = resp.data
 

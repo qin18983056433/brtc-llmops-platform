@@ -1,0 +1,444 @@
+verified_on: '2026-11-30'
+scope: public text/chat models; account availability varies
+models:
+- model: qwen4-max
+  label: qwen4-max
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 1000000
+  max_output_tokens: 131072
+  attributes:
+    model: qwen4-max
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: 131072
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: true
+    pricing_verified: false
+- model: qwen3.8-max
+  label: qwen3.8-max
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.8-max
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.8-flash
+  label: qwen3.8-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 1000000
+  max_output_tokens: 131072
+  attributes:
+    model: qwen3.8-flash
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: 131072
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: true
+    pricing_verified: false
+- model: qwen3.7-plus
+  label: qwen3.7-plus
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 1000000
+  max_output_tokens: 131072
+  attributes:
+    model: qwen3.7-plus
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: 131072
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: true
+    pricing_verified: false
+- model: qwen3.7-max
+  label: qwen3.7-max
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.7-max
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.7-flash
+  label: qwen3.7-flash
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.7-flash
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.6-plus
+  label: qwen3.6-plus
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.6-plus
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.6-flash
+  label: qwen3.6-flash
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.6-flash
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.6-35b-a3b
+  label: qwen3.6-35b-a3b
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.6-35b-a3b
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-plus
+  label: qwen3.5-plus
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-plus
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-flash
+  label: qwen3.5-flash
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-flash
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-397b-a17b
+  label: qwen3.5-397b-a17b
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-397b-a17b
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-122b-a10b
+  label: qwen3.5-122b-a10b
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-122b-a10b
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-27b
+  label: qwen3.5-27b
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-27b
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3.5-35b-a3b
+  label: qwen3.5-35b-a3b
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5-35b-a3b
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3-coder-flash
+  label: qwen3-coder-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-coder-flash
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen-plus
+  label: qwen-plus
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen-plus
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen-max
+  label: qwen-max
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen-max
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen-flash
+  label: qwen-flash
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen-flash
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false
+- model: qwen3-vl-plus
+  label: qwen3-vl-plus
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-vl-plus
+    extra_body:
+      enable_thinking: false
+  parameters:
+  - name: max_tokens
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://help.aliyun.com/zh/model-studio/text-generation-model
+    limits_verified: false
+    pricing_verified: false

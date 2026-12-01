@@ -400,7 +400,7 @@ onMounted(() => {
               size="mini"
               type="text"
               class="hidden group-hover:block flex-shrink-0 ml-2 !text-red-700 rounded"
-              @click="() => removeDataset(idx)"
+              @click="() => removeDataset(Number(idx))"
             >
               <template #icon>
                 <icon-delete />

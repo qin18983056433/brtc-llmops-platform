@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/12 10:36
-@Author  : thezehui@gmail.com
-@File    : upload_file_handler.py
-"""
 from dataclasses import dataclass
 
 from flask_login import login_required, current_user

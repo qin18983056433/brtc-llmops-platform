@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// @ts-ignore
 import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import { nextTick, onMounted, onUnmounted, type PropType, ref } from 'vue'
@@ -147,7 +146,7 @@ const handleSubmit = async () => {
     const event = event_response?.event
     const data = event_response?.data
     const event_id = data?.id
-    let agent_thoughts = messages.value[0].agent_thoughts
+    const agent_thoughts = messages.value[0].agent_thoughts
 
     // 5.8 初始化数据检测与赋值
     if (message_id.value === '' && data?.message_id) {

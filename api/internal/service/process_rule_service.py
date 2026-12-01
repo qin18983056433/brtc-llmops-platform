@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/09/03 15:21
-@Author  : thezehui@gmail.com
-@File    : process_rule_service.py
-"""
 import re
 from dataclasses import dataclass
 from typing import Callable

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/25 14:48
-@Author  : thezehui@gmail.com
-@File    : oauth.py
-"""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -30,7 +25,7 @@ class OAuth(ABC):
         pass
 
     @abstractmethod
-    def get_authorization_url(self) -> str:
+    def get_authorization_url(self, state: str = "") -> str:
         """获取跳转授权认证的URL地址"""
         pass
 

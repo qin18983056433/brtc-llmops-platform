@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/19 15:14
-@Author  : thezehui@gmail.com
-@File    : api_key_service.py
-"""
 import secrets
 from dataclasses import dataclass
 from uuid import UUID

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/19 8:18
-@Author  : thezehui@gmail.com
-@File    : end_user.py
-"""
 from datetime import datetime
 
 from sqlalchemy import (

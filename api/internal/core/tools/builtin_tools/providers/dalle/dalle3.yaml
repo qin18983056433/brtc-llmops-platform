@@ -1,6 +1,6 @@
 name: dalle3
-label: DALLE-3绘图工具
-description: DALLE-3是一个将文本转换成图片的绘图工具。
+label: GPT Image绘图工具
+description: 使用当前配置的 GPT Image 模型生成图片，兼容历史 dalle3 工具配置。
 params:
   - name: size
     label: 图片尺寸

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/19 22:16
-@Author  : thezehui@gmail.com
-@File    : openapi_schema.py
-"""
 import uuid
 from urllib.parse import urlparse
 

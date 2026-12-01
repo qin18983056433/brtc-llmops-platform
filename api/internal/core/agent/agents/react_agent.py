@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/6 15:48
-@Author  : thezehui@gmail.com
-@File    : react_agent.py
-"""
 import json
 import logging
 import re
@@ -88,12 +83,14 @@ class ReACTAgent(FunctionCallAgent):
 
     def _llm_node(self, state: AgentState) -> AgentState:
         """重写工具调用智能体的LLM节点"""
+        if self.agent_queue_manager._is_stopped(state["task_id"]):
+            return {"messages": []}
         # 1.判断当前LLM是否支持tool_call，如果是则使用FunctionCallAgent的_llm_node
         if ModelFeature.TOOL_CALL in self.llm.features:
             return super()._llm_node(state)
 
         # 2.检测当前Agent迭代次数是否符合需求
-        if state["iteration_count"] > self.agent_config.max_iteration_count:
+        if state["iteration_count"] >= self.agent_config.max_iteration_count:
             self.agent_queue_manager.publish(
                 state["task_id"],
                 AgentThought(
@@ -126,6 +123,8 @@ class ReACTAgent(FunctionCallAgent):
 
         # 5.流式输出调用LLM，并判断输出内容是否以"```json"为开头，用于区分工具调用和文本生成
         for chunk in llm.stream(state["messages"]):
+            if self.agent_queue_manager._is_stopped(state["task_id"]):
+                return {"messages": []}
             # 6.处理流式输出内容块叠加
             if is_first_chunk:
                 gathered = chunk
@@ -171,6 +170,16 @@ class ReACTAgent(FunctionCallAgent):
                             latency=(time.perf_counter() - start_at),
                         ))
 
+        if gathered is None:
+            raise FailException("模型未返回任何内容")
+        if not generation_type:
+            generation_type = "message"
+            self.agent_queue_manager.publish(state["task_id"], AgentThought(
+                id=id, task_id=state["task_id"], event=QueueEvent.AGENT_MESSAGE,
+                thought=gathered.content, answer=gathered.content,
+                message=messages_to_dict(state["messages"]), latency=time.perf_counter() - start_at,
+            ))
+
         # 8.计算LLM的输入+输出token总数
         input_token_count = self.llm.get_num_tokens_from_messages(state["messages"])
         output_token_count = self.llm.get_num_tokens_from_messages([gathered])
@@ -187,8 +196,11 @@ class ReACTAgent(FunctionCallAgent):
             try:
                 # 13.使用正则解析信息，如果失败则当成普通消息返回
                 pattern = r"^```json(.*?)```$"
-                matches = re.findall(pattern, gathered.content, re.DOTALL)
+                matches = re.findall(pattern, gathered.content.strip(), re.DOTALL)
                 match_json = json.loads(matches[0])
+                if (not isinstance(match_json, dict) or not isinstance(match_json.get("args"), dict)
+                        or match_json.get("name") not in {tool.name for tool in self.agent_config.tools}):
+                    raise ValueError("普通 JSON，不是已绑定工具的调用")
                 tool_calls = [{
                     "id": str(uuid.uuid4()),
                     "type": "tool_call",

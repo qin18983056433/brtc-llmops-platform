@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/28 12:18
-@Author  : thezehui@gmail.com
-@File    : workflow_handler.py
-"""
 from dataclasses import dataclass
 from uuid import UUID
 

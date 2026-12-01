@@ -1,0 +1,4 @@
+name: arxiv_search
+label: arXiv 论文搜索
+description: 搜索 arXiv 论文标题、摘要与原始链接；无需密钥，需要网络。
+params: []

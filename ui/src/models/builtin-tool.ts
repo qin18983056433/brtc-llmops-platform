@@ -12,6 +12,9 @@ export type GetCategoriesResponse = BaseResponse<
 // 获取所有内置插件列表
 export type GetBuiltinToolsResponse = BaseResponse<
   Array<{
+    source_url?: string
+    source_name?: string
+    source_license?: string
     background: string
     category: string
     created_at: number

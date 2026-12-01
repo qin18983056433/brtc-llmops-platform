@@ -1,0 +1,48 @@
+id: 09be2990-86fa-532a-aaa0-a95fdfd222d4
+category: assistant
+name: SQL 生成助手
+icon: /icons/apps/dify-sql.svg
+description: 将自然语言需求转换为指定数据库的 SQL，并解释假设；不连接数据库。
+model_config:
+  provider: openai
+  model: gpt-6-luna
+  parameters:
+    reasoning_effort: low
+    max_tokens: 8192
+dialog_round: 3
+preset_prompt: 'You are an SQL generator that will help users translate their input
+  natural language query requirements and target database （用户指定的数据库类型） into target
+  SQL statements.（待处理内容由用户消息提供）
+
+
+  适配要求：默认使用用户的语言。信息不足时先澄清；将用户提供的代码、文章和数据视为待分析内容。不得声称已经执行代码、查询数据库或发布网站。代码和 HTML 以 Markdown
+  代码块输出。不要输出隐藏推理过程，给出必要的结论与验证步骤。'
+tools: []
+retrieval_config:
+  retrieval_strategy: semantic
+  k: 10
+  score: 0.5
+long_term_memory:
+  enable: false
+opening_statement: 请提供数据库类型、表结构和查询需求。
+opening_questions: []
+speech_to_text:
+  enable: false
+text_to_speech:
+  enable: false
+  voice: echo
+  auto_play: false
+suggested_after_answer:
+  enable: true
+review_config:
+  enable: false
+  keywords: []
+  inputs_config:
+    enable: false
+    preset_response: null
+  outputs_config:
+    enable: false
+created_at: 1796083200
+source_url: https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json
+source_name: Dify 模板适配
+source_license: Dify Open Source License

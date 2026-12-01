@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/4 10:25
-@Author  : thezehui@gmail.com
-@File    : api_provider_manager.py
-"""
 from dataclasses import dataclass
 from typing import Type, Optional, Callable
 
@@ -58,6 +53,7 @@ class ApiProviderManager(BaseModel):
                 json=parameters[ParameterIn.REQUEST_BODY],
                 headers={**header_map, **parameters[ParameterIn.HEADER]},
                 cookies=parameters[ParameterIn.COOKIE],
+                timeout=(10, 60),
             ).text
 
         return tool_func
@@ -74,13 +70,17 @@ class ApiProviderManager(BaseModel):
 
             fields[field_name] = (
                 field_type if field_required else Optional[field_type],
-                Field(description=field_description),
+                Field(... if field_required else None, description=field_description),
             )
 
         return create_model("DynamicModel", **fields)
 
     def get_tool(self, tool_entity: ToolEntity) -> BaseTool:
         """根据传递的配置获取自定义API工具"""
+        if tool_entity.method == "MCP":
+            from app.http.module import injector
+            from internal.service.mcp_service import McpService
+            return injector.get(McpService).build_tool(tool_entity.id)
         return StructuredTool.from_function(
             func=self._create_tool_func_from_tool_entity(tool_entity),
             name=f"{tool_entity.id}_{tool_entity.name}",

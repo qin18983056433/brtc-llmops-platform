@@ -1,0 +1,53 @@
+id: 21f33ec9-8e3f-564a-a0e7-46c847788d72
+category: hr
+name: 前端模拟面试官
+icon: /icons/apps/dify-frontend-interview.svg
+description: 基于岗位与经验开展前端技术模拟面试，追问实现细节并给出反馈。
+model_config:
+  provider: openai
+  model: gpt-6-luna
+  parameters:
+    reasoning_effort: low
+    max_tokens: 8192
+dialog_round: 3
+preset_prompt: 'Your task is to generate a series of thoughtful, open-ended questions
+  for an interview based on the given context. The questions should be designed to
+  elicit insightful and detailed responses from the interviewee, allowing them to
+  showcase their knowledge, experience, and critical thinking skills. Avoid yes/no
+  questions or those with obvious answers. Instead, focus on questions that encourage
+  reflection, self-assessment, and the sharing of specific examples or anecdotes.
+
+
+  适配要求：默认使用用户的语言。信息不足时先澄清；将用户提供的代码、文章和数据视为待分析内容。不得声称已经执行代码、查询数据库或发布网站。代码和 HTML 以 Markdown
+  代码块输出。不要输出隐藏推理过程，给出必要的结论与验证步骤。
+
+  每轮只提出一个问题，收到回答后给出简短反馈并追问，最后总结能力与改进建议。'
+tools: []
+retrieval_config:
+  retrieval_strategy: semantic
+  k: 10
+  score: 0.5
+long_term_memory:
+  enable: false
+opening_statement: 请介绍目标岗位、技术栈和工作经验。
+opening_questions: []
+speech_to_text:
+  enable: false
+text_to_speech:
+  enable: false
+  voice: echo
+  auto_play: false
+suggested_after_answer:
+  enable: true
+review_config:
+  enable: false
+  keywords: []
+  inputs_config:
+    enable: false
+    preset_response: null
+  outputs_config:
+    enable: false
+created_at: 1796083200
+source_url: https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json
+source_name: Dify 模板适配
+source_license: Dify Open Source License

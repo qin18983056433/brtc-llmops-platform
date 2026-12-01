@@ -1,0 +1,5598 @@
+verified_on: '2026-11-30'
+scope: public text/chat models; account availability varies
+models:
+- model: llama3.1
+  label: llama3.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-r1
+  label: deepseek-r1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-r1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-r1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3.2
+  label: llama3.2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen2.5
+  label: qwen2.5
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen2.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen2.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3
+  label: qwen3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gemma3
+  label: gemma3
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gemma3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gemma3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gemma2
+  label: gemma2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gemma2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gemma2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral
+  label: mistral
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gemma4
+  label: gemma4
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gemma4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gemma4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3.5
+  label: qwen3.5
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3
+  label: llama3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen2.5-coder
+  label: qwen2.5-coder
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen2.5-coder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen2.5-coder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi3
+  label: phi3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gpt-oss
+  label: gpt-oss
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gpt-oss
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gpt-oss
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llava
+  label: llava
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llava
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llava
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3-coder
+  label: qwen3-coder
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-coder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3-coder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm-ocr
+  label: glm-ocr
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm-ocr
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm-ocr
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codellama
+  label: codellama
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codellama
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codellama
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gemma
+  label: gemma
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen
+  label: qwen
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3.6
+  label: qwen3.6
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.6
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3.6
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi4
+  label: phi4
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3.8
+  label: qwen3.8
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.8
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3.8
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama2
+  label: llama2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3-vl
+  label: qwen3-vl
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-vl
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3-vl
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: tinyllama
+  label: tinyllama
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: tinyllama
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/tinyllama
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen2.5vl
+  label: qwen2.5vl
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen2.5vl
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen2.5vl
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen2
+  label: qwen2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-nemo
+  label: mistral-nemo
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-nemo
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-nemo
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: minicpm-v
+  label: minicpm-v
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: minicpm-v
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/minicpm-v
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3.2-vision
+  label: llama3.2-vision
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3.2-vision
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3.2-vision
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-coder
+  label: deepseek-coder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-coder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-coder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3.3
+  label: llama3.3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3.3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3.3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphin3
+  label: dolphin3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphin3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphin3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: smollm2
+  label: smollm2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: smollm2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/smollm2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v3
+  label: deepseek-v3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: olmo2
+  label: olmo2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: olmo2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/olmo2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-coder-v2
+  label: deepseek-coder-v2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-coder-v2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-coder-v2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codegemma
+  label: codegemma
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codegemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codegemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: orca-mini
+  label: orca-mini
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: orca-mini
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/orca-mini
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-small
+  label: mistral-small
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-small
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-small
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: starcoder2
+  label: starcoder2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: starcoder2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/starcoder2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3.1-moe
+  label: granite3.1-moe
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3.1-moe
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3.1-moe
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3-super
+  label: nemotron-3-super
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3-super
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3-super
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: translategemma
+  label: translategemma
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: translategemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/translategemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mixtral
+  label: mixtral
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mixtral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mixtral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: devstral-small-2
+  label: devstral-small-2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: devstral-small-2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/devstral-small-2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama2-uncensored
+  label: llama2-uncensored
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama2-uncensored
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama2-uncensored
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: falcon3
+  label: falcon3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: falcon3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/falcon3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gemma3n
+  label: gemma3n
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gemma3n
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gemma3n
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-small3.2
+  label: mistral-small3.2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-small3.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-small3.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: smollm
+  label: smollm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: smollm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/smollm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: sqlcoder
+  label: sqlcoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: sqlcoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/sqlcoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llava-llama3
+  label: llava-llama3
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llava-llama3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llava-llama3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwq
+  label: qwq
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwq
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwq
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3-coder-next
+  label: qwen3-coder-next
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-coder-next
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3-coder-next
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: moondream
+  label: moondream
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: moondream
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/moondream
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphin-llama3
+  label: dolphin-llama3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphin-llama3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphin-llama3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm-4.7-flash
+  label: glm-4.7-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm-4.7-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm-4.7-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: starcoder
+  label: starcoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: starcoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/starcoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: cogito
+  label: cogito
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: cogito
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/cogito
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizardcoder
+  label: wizardcoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizardcoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizardcoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphin-mixtral
+  label: dolphin-mixtral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphin-mixtral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphin-mixtral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: openhermes
+  label: openhermes
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: openhermes
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/openhermes
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama4
+  label: llama4
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphin-mistral
+  label: dolphin-mistral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphin-mistral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphin-mistral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi4-mini
+  label: phi4-mini
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi4-mini
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi4-mini
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: hermes3
+  label: hermes3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: hermes3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/hermes3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite-code
+  label: granite-code
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite-code
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite-code
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi4-reasoning
+  label: phi4-reasoning
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi4-reasoning
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi4-reasoning
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: ministral-3
+  label: ministral-3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: ministral-3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/ministral-3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: yi
+  label: yi
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: yi
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/yi
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphin-phi
+  label: dolphin-phi
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphin-phi
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphin-phi
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite4
+  label: granite4
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: command-r
+  label: command-r
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: command-r
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/command-r
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi
+  label: phi
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-openorca
+  label: mistral-openorca
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-openorca
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-openorca
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: magistral
+  label: magistral
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: magistral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/magistral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: openchat
+  label: openchat
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: openchat
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/openchat
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codestral
+  label: codestral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codestral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codestral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-large
+  label: mistral-large
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-large
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-large
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: vicuna
+  label: vicuna
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: vicuna
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/vicuna
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizard-vicuna-uncensored
+  label: wizard-vicuna-uncensored
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizard-vicuna-uncensored
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizard-vicuna-uncensored
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-llm
+  label: deepseek-llm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-llm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-llm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: zephyr
+  label: zephyr
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: zephyr
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/zephyr
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm2.5-thinking
+  label: lfm2.5-thinking
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm2.5-thinking
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm2.5-thinking
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm4
+  label: glm4
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: falcon
+  label: falcon
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: falcon
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/falcon
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nous-hermes
+  label: nous-hermes
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nous-hermes
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nous-hermes
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepscaler
+  label: deepscaler
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepscaler
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepscaler
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: neural-chat
+  label: neural-chat
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: neural-chat
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/neural-chat
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llava-phi3
+  label: llava-phi3
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llava-phi3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llava-phi3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v2
+  label: deepseek-v2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizardlm2
+  label: wizardlm2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizardlm2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizardlm2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama2-chinese
+  label: llama2-chinese
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama2-chinese
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama2-chinese
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen2-math
+  label: qwen2-math
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen2-math
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen2-math
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: openthinker
+  label: openthinker
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: openthinker
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/openthinker
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: stablelm2
+  label: stablelm2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: stablelm2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/stablelm2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: devstral
+  label: devstral
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: devstral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/devstral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3.3
+  label: granite3.3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3.3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3.3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: yi-coder
+  label: yi-coder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: yi-coder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/yi-coder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codeqwen
+  label: codeqwen
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codeqwen
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codeqwen
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: aya
+  label: aya
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: aya
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/aya
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm2
+  label: lfm2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nous-hermes2
+  label: nous-hermes2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nous-hermes2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nous-hermes2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizard-math
+  label: wizard-math
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizard-math
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizard-math
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: stable-code
+  label: stable-code
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: stable-code
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/stable-code
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: internlm2
+  label: internlm2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: internlm2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/internlm2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama-guard3
+  label: llama-guard3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama-guard3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama-guard3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: aya-expanse
+  label: aya-expanse
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: aya-expanse
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/aya-expanse
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: xwinlm
+  label: xwinlm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: xwinlm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/xwinlm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3.1-dense
+  label: granite3.1-dense
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3.1-dense
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3.1-dense
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3-dense
+  label: granite3-dense
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3-dense
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3-dense
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dolphincoder
+  label: dolphincoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dolphincoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dolphincoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi3.5
+  label: phi3.5
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi3.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi3.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3-chatqa
+  label: llama3-chatqa
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3-chatqa
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3-chatqa
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: samantha-mistral
+  label: samantha-mistral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: samantha-mistral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/samantha-mistral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: yarn-llama2
+  label: yarn-llama2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: yarn-llama2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/yarn-llama2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3.2-vision
+  label: granite3.2-vision
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3.2-vision
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3.2-vision
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3-gradient
+  label: llama3-gradient
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3-gradient
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3-gradient
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama3-groq-tool-use
+  label: llama3-groq-tool-use
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama3-groq-tool-use
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama3-groq-tool-use
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phind-codellama
+  label: phind-codellama
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phind-codellama
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phind-codellama
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: starling-lm
+  label: starling-lm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: starling-lm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/starling-lm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3-nano
+  label: nemotron-3-nano
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3-nano
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3-nano
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3-moe
+  label: granite3-moe
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3-moe
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3-moe
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: solar
+  label: solar
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: solar
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/solar
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: stable-beluga
+  label: stable-beluga
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: stable-beluga
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/stable-beluga
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-small3.1
+  label: mistral-small3.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-small3.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-small3.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: shieldgemma
+  label: shieldgemma
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: shieldgemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/shieldgemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizardlm
+  label: wizardlm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizardlm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizardlm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: orca2
+  label: orca2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: orca2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/orca2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepcoder
+  label: deepcoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepcoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepcoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: reader-lm
+  label: reader-lm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: reader-lm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/reader-lm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: llama-pro
+  label: llama-pro
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: llama-pro
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/llama-pro
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: yarn-mistral
+  label: yarn-mistral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: yarn-mistral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/yarn-mistral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nexusraven
+  label: nexusraven
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nexusraven
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nexusraven
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: meditron
+  label: meditron
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: meditron
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/meditron
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3.5-lightning
+  label: nemotron-3.5-lightning
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3.5-lightning
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3.5-lightning
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: bakllava
+  label: bakllava
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: bakllava
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/bakllava
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: command-r-plus
+  label: command-r-plus
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: command-r-plus
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/command-r-plus
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: ornith
+  label: ornith
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: ornith
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/ornith
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: exaone-deep
+  label: exaone-deep
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: exaone-deep
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/exaone-deep
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron3
+  label: nemotron3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v3.1
+  label: deepseek-v3.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v3.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v3.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: tinydolphin
+  label: tinydolphin
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: tinydolphin
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/tinydolphin
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: medllama2
+  label: medllama2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: medllama2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/medllama2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-mini
+  label: nemotron-mini
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-mini
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-mini
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codegeex4
+  label: codegeex4
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codegeex4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codegeex4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-ocr
+  label: deepseek-ocr
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-ocr
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-ocr
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: opencoder
+  label: opencoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: opencoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/opencoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite4.1
+  label: granite4.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite4.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite4.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizardlm-uncensored
+  label: wizardlm-uncensored
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizardlm-uncensored
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizardlm-uncensored
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron
+  label: nemotron
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: reflection
+  label: reflection
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: reflection
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/reflection
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: exaone3.5
+  label: exaone3.5
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: exaone3.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/exaone3.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codeup
+  label: codeup
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codeup
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codeup
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3-next
+  label: qwen3-next
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3-next
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3-next
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: athene-v2
+  label: athene-v2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: athene-v2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/athene-v2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nous-hermes2-mixtral
+  label: nous-hermes2-mixtral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nous-hermes2-mixtral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nous-hermes2-mixtral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: everythinglm
+  label: everythinglm
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: everythinglm
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/everythinglm
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: megadolphin
+  label: megadolphin
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: megadolphin
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/megadolphin
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nuextract
+  label: nuextract
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nuextract
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nuextract
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mathstral
+  label: mathstral
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mathstral
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mathstral
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: solar-pro
+  label: solar-pro
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: solar-pro
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/solar-pro
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: magicoder
+  label: magicoder
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: magicoder
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/magicoder
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: notus
+  label: notus
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: notus
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/notus
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: stablelm-zephyr
+  label: stablelm-zephyr
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: stablelm-zephyr
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/stablelm-zephyr
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: falcon2
+  label: falcon2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: falcon2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/falcon2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: notux
+  label: notux
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: notux
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/notux
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: bespoke-minicheck
+  label: bespoke-minicheck
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: bespoke-minicheck
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/bespoke-minicheck
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: duckdb-nsql
+  label: duckdb-nsql
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: duckdb-nsql
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/duckdb-nsql
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: firefunction-v2
+  label: firefunction-v2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: firefunction-v2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/firefunction-v2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistrallite
+  label: mistrallite
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistrallite
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistrallite
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: minimax-m3
+  label: minimax-m3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: minimax-m3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/minimax-m3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: wizard-vicuna
+  label: wizard-vicuna
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: wizard-vicuna
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/wizard-vicuna
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: rnj-1
+  label: rnj-1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: rnj-1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/rnj-1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: open-orca-platypus2
+  label: open-orca-platypus2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: open-orca-platypus2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/open-orca-platypus2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v4-pro
+  label: deepseek-v4-pro
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v4-pro
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v4-pro
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: codebooga
+  label: codebooga
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: codebooga
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/codebooga
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: kimi-k2.6
+  label: kimi-k2.6
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: kimi-k2.6
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/kimi-k2.6
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: goliath
+  label: goliath
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: goliath
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/goliath
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: ornith-1.5
+  label: ornith-1.5
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: ornith-1.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/ornith-1.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: medgemma
+  label: medgemma
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: medgemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/medgemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: olmo-3
+  label: olmo-3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: olmo-3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/olmo-3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3.2
+  label: granite3.2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: muse-glimmer
+  label: muse-glimmer
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: muse-glimmer
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/muse-glimmer
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: sailor2
+  label: sailor2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: sailor2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/sailor2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-medium-3.5
+  label: mistral-medium-3.5
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-medium-3.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-medium-3.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: r1-1776
+  label: r1-1776
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: r1-1776
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/r1-1776
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: tulu3
+  label: tulu3
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: tulu3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/tulu3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm-5.3
+  label: glm-5.3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm-5.3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm-5.3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: dbrx
+  label: dbrx
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: dbrx
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/dbrx
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm2.5
+  label: lfm2.5
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm2.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm2.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: devstral-2
+  label: devstral-2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: devstral-2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/devstral-2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm-5.2
+  label: glm-5.2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm-5.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm-5.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: command-r7b
+  label: command-r7b
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: command-r7b
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/command-r7b
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite3-guardian
+  label: granite3-guardian
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite3-guardian
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite3-guardian
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: alfred
+  label: alfred
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: alfred
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/alfred
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite4.2
+  label: granite4.2
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite4.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite4.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phi4-mini-reasoning
+  label: phi4-mini-reasoning
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phi4-mini-reasoning
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phi4-mini-reasoning
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: olmo-3.1
+  label: olmo-3.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: olmo-3.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/olmo-3.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v2.5
+  label: deepseek-v2.5
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v2.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v2.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: deepseek-v4.1-flash
+  label: deepseek-v4.1-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: deepseek-v4.1-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/deepseek-v4.1-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: smallthinker
+  label: smallthinker
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: smallthinker
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/smallthinker
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: qwen3.8-flash-next
+  label: qwen3.8-flash-next
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: qwen3.8-flash-next
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/qwen3.8-flash-next
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: kimi-k2.7-code
+  label: kimi-k2.7-code
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: kimi-k2.7-code
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/kimi-k2.7-code
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: command-a
+  label: command-a
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: command-a
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/command-a
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: cogito-2.1
+  label: cogito-2.1
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: cogito-2.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/cogito-2.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: glm-5.3-flash
+  label: glm-5.3-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: glm-5.3-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/glm-5.3-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: medgemma1.5
+  label: medgemma1.5
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: medgemma1.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/medgemma1.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: functiongemma
+  label: functiongemma
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: functiongemma
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/functiongemma
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: marco-o1
+  label: marco-o1
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: marco-o1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/marco-o1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: bonsai-2
+  label: bonsai-2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: bonsai-2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/bonsai-2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: command-r7b-arabic
+  label: command-r7b-arabic
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: command-r7b-arabic
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/command-r7b-arabic
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: laguna-s-2.1
+  label: laguna-s-2.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: laguna-s-2.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/laguna-s-2.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: inkling-2-mini
+  label: inkling-2-mini
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: inkling-2-mini
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/inkling-2-mini
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: tev1
+  label: tev1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: tev1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/tev1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-cascade-2
+  label: nemotron-cascade-2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-cascade-2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-cascade-2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: gpt-oss-safeguard
+  label: gpt-oss-safeguard
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: gpt-oss-safeguard
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/gpt-oss-safeguard
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: phonon
+  label: phonon
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: phonon
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/phonon
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: ripple-preview
+  label: ripple-preview
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: ripple-preview
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/ripple-preview
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mimo-v2.6
+  label: mimo-v2.6
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mimo-v2.6
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mimo-v2.6
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: laguna-xs-2.1
+  label: laguna-xs-2.1
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: laguna-xs-2.1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/laguna-xs-2.1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3-ultra
+  label: nemotron-3-ultra
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3-ultra
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3-ultra
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: d3
+  label: d3
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: d3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/d3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: clef
+  label: clef
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: clef
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/clef
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: strands-decider
+  label: strands-decider
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: strands-decider
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/strands-decider
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm3
+  label: lfm3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: kimi-k3
+  label: kimi-k3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: kimi-k3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/kimi-k3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: flint
+  label: flint
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: flint
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/flint
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nimble
+  label: nimble
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nimble
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nimble
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: minicpm-v4.6
+  label: minicpm-v4.6
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: minicpm-v4.6
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/minicpm-v4.6
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: clef-flash
+  label: clef-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: clef-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/clef-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: north-mini-code-1.0
+  label: north-mini-code-1.0
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: north-mini-code-1.0
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/north-mini-code-1.0
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3.5-bolt
+  label: nemotron-3.5-bolt
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3.5-bolt
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3.5-bolt
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: d1
+  label: d1
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: d1
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/d1
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm3-omni
+  label: lfm3-omni
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm3-omni
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm3-omni
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: minicpm-v4.5
+  label: minicpm-v4.5
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: minicpm-v4.5
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/minicpm-v4.5
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: autotrust-jev
+  label: autotrust-jev
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: autotrust-jev
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/autotrust-jev
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: d1-omni
+  label: d1-omni
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: d1-omni
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/d1-omni
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: beam
+  label: beam
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: beam
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/beam
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm3-vl
+  label: lfm3-vl
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm3-vl
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm3-vl
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: pplx-decider-flash
+  label: pplx-decider-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: pplx-decider-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/pplx-decider-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: lfm3-audio
+  label: lfm3-audio
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: lfm3-audio
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/lfm3-audio
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: minimax-m3.1-flash
+  label: minimax-m3.1-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: minimax-m3.1-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/minimax-m3.1-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: pplx-decider
+  label: pplx-decider
+  model_type: chat
+  features:
+  - agent_thought
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: pplx-decider
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/pplx-decider
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: granite4.1-guardian
+  label: granite4.1-guardian
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: granite4.1-guardian
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/granite4.1-guardian
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: laguna-xs.2
+  label: laguna-xs.2
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: laguna-xs.2
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/laguna-xs.2
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nemotron-3.5-super
+  label: nemotron-3.5-super
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nemotron-3.5-super
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nemotron-3.5-super
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: kev
+  label: kev
+  model_type: chat
+  features:
+  - agent_thought
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: kev
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/kev
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: nimble-v3
+  label: nimble-v3
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: nimble-v3
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/nimble-v3
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mistral-large-4
+  label: mistral-large-4
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mistral-large-4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mistral-large-4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: kimi-k3.1-pro
+  label: kimi-k3.1-pro
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: kimi-k3.1-pro
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/kimi-k3.1-pro
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: muse-spark-open
+  label: muse-spark-open
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: muse-spark-open
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/muse-spark-open
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mimo-v2.6-flash
+  label: mimo-v2.6-flash
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mimo-v2.6-flash
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mimo-v2.6-flash
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: mimo-v2.6-pro
+  label: mimo-v2.6-pro
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: mimo-v2.6-pro
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/mimo-v2.6-pro
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: inkling-2-small
+  label: inkling-2-small
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: inkling-2-small
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/inkling-2-small
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull
+- model: hy4
+  label: hy4
+  model_type: chat
+  features:
+  - agent_thought
+  - tool_call
+  - image_input
+  context_window: 0
+  max_output_tokens: 0
+  attributes:
+    model: hy4
+  parameters:
+  - name: num_predict
+    use_template: max_tokens
+    default: 8192
+    max: null
+  metadata:
+    catalog_status: active
+    verified_on: '2026-11-30'
+    source: https://ollama.com/library/hy4
+    limits_verified: false
+    pricing_verified: false
+    availability: requires_ollama_pull

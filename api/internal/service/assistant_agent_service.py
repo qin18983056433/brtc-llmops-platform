@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/03 9:33
-@Author  : thezehui@gmail.com
-@File    : assistant_agent_service.py
-"""
 import json
 from dataclasses import dataclass
 from datetime import datetime
@@ -21,7 +16,7 @@ from sqlalchemy.orm import joinedload
 from internal.core.agent.agents import AgentQueueManager, FunctionCallAgent
 from internal.core.agent.entities.agent_entity import AgentConfig
 from internal.core.agent.entities.queue_entity import QueueEvent
-from internal.core.language_model.entities.model_entity import ModelFeature
+from internal.core.language_model.language_model_manager import LanguageModelManager
 from internal.core.language_model.providers.openai.chat import Chat
 from internal.core.memory import TokenBufferMemory
 from internal.entity.conversation_entity import InvokeFrom, MessageStatus
@@ -42,6 +37,7 @@ class AssistantAgentService(BaseService):
     db: SQLAlchemy
     faiss_service: FaissService
     conversation_service: ConversationService
+    language_model_manager: LanguageModelManager
 
     def chat(self, req: AssistantAgentChat, account: Account) -> Generator:
         """传递query与账号实现与辅助Agent进行会话"""
@@ -63,12 +59,15 @@ class AssistantAgentService(BaseService):
             status=MessageStatus.NORMAL,
         )
 
-        # 4.使用GPT模型作为辅助Agent的LLM大脑
+        # Use the configured model's capabilities and official pricing metadata.
+        model = self.language_model_manager.get_provider("openai").get_model_entity(
+            current_app.config["ASSISTANT_AGENT_MODEL"]
+        )
         llm = Chat(
-            model="gpt-4o-mini",
-            temperature=0.8,
-            features=[ModelFeature.TOOL_CALL, ModelFeature.AGENT_THOUGHT, ModelFeature.IMAGE_INPUT],
-            metadata={},
+            **model.attributes,
+            **{parameter.name: parameter.default for parameter in model.parameters},
+            features=model.features,
+            metadata=model.metadata,
         )
 
         # 5.实例化TokenBufferMemory用于提取短期记忆
@@ -144,7 +143,7 @@ class AssistantAgentService(BaseService):
                 "message_id": str(message.id),
                 "task_id": str(agent_thought.task_id),
             }
-            yield f"event: {agent_thought.event}\ndata:{json.dumps(data)}\n\n"
+            yield f"event: {agent_thought.event.value}\ndata:{json.dumps(data)}\n\n"
 
         # 22.将消息以及推理过程添加到数据库
         self.conversation_service.save_agent_thoughts(

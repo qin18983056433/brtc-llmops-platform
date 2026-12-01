@@ -1,4 +1,5 @@
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
+import { Pcm16Decoder } from '@/utils/pcm'
 import { audioToText, messageToAudio } from '@/services/audio'
 import { Message } from '@arco-design/web-vue'
 
@@ -30,10 +31,11 @@ export const useMessageToAudio = () => {
   const handleMessageToAudio = async (
     message_id: string,
     onData: (event_response: Record<string, any>) => void,
+    signal?: AbortSignal,
   ) => {
     try {
       loading.value = true
-      await messageToAudio(message_id, onData)
+      await messageToAudio(message_id, onData, signal)
     } finally {
       loading.value = false
     }
@@ -43,133 +45,114 @@ export const useMessageToAudio = () => {
 }
 
 export const useAudioPlayer = () => {
-  // 1.定义hooks所需数据
-  const audioContext = ref<AudioContext>()  // 音频上下文
-  const mediaSource = ref<MediaSource>()  // 媒体资源
-  const audioElement = ref<HTMLAudioElement>()  // HTML音频元素
-  const sourceBuffer = ref<SourceBuffer>()  // 资源缓冲
-  const isAudioLoaded = ref(false)  // 是否加载音频完毕
-  const isPlaying = ref(false)  // 是否正在播放
-  const { loading: textToAudioLoading, handleMessageToAudio } = useMessageToAudio()  // 使用消息转音频hook
+  const isAudioLoaded = ref(false)
+  const isPlaying = ref(false)
+  const { loading: textToAudioLoading, handleMessageToAudio } = useMessageToAudio()
+  let context: AudioContext | undefined
+  let controller: AbortController | undefined
+  let audio: HTMLAudioElement | undefined
+  let objectUrl: string | undefined
+  let runId = 0
+  let completed = false
+  let playAt = 0
+  let decoder = new Pcm16Decoder()
+  let cached: Record<string, any>[] = []
+  const sources = new Set<AudioBufferSourceNode>()
 
-  // 2.定义资源打开监听事件
-  const onSourceOpen = () => {
-    sourceBuffer.value = mediaSource.value?.addSourceBuffer('audio/mpeg')
-  }
-
-  // 3.定义添加数据源缓冲处理器
-  const appendSourceBuffer = (base64Data: string) => {
-    try {
-      // 3.1 编码base64数据为二进制数据
-      const binaryString = atob(base64Data)
-      const buffer = new ArrayBuffer(binaryString.length)
-      const uint8Array = new Uint8Array(buffer)
-
-      // 3.2 将编码后的二进制字符串转换为uint8Array
-      for (let i = 0; i < binaryString.length; i++) {
-        uint8Array[i] = binaryString.charCodeAt(i)
-      }
-
-      // 3.3 数据存在并且没在更新更新则插入数据
-      if (sourceBuffer.value && !sourceBuffer.value.updating) {
-        sourceBuffer.value.appendBuffer(uint8Array)
-      } else {
-        // 3.4 如果 sourceBuffer 正在更新，可以尝试稍后插入数据
-        sourceBuffer.value?.addEventListener('updateend', () => {
-          appendSourceBuffer(base64Data)
-        }, { once: true })
-      }
-    } catch (error) {
-      Message.error(`添加sourceBuffer出错: ${error}`)
-    }
-  }
-
-  // 4.定义获取音频流数据处理器
-  const fetchAudioStream = async (messageId: string) => {
-    // 4.1 调用audioToMessage hook获取数据
-    await handleMessageToAudio(messageId, (event_response) => {
-      // 4.2 提取流式事件响应数据以事件名称
-      const event = event_response?.event
-      const data = event_response?.data
-
-      // 4.3 如果事件为tts_message表示音频流式事件响应
-      if (event === 'tts_message') {
-        appendSourceBuffer(data?.audio)
-      }
-    })
-  }
-
-  // 5.定义开始播放音频流函数
-  const startAudioStream = (messageId: string) => {
-    // 5.1 如果数据已经加载过且正在播放，则无需重复请求
-    if (isAudioLoaded.value && audioElement.value?.paused === false) {
-      // 5.2 音频已加载并且正在播放，直接播放(重置播放时间为0)
-      if (audioElement.value instanceof HTMLAudioElement) {
-        audioElement.value.currentTime = 0
-        audioElement.value.play().then(() => {
-          isPlaying.value = true
-        })
-      }
-      return
-    }
-
-    // 5.3 如果音频数据尚未加载，则初始化 AudioContext 和 MediaSource
-    audioContext.value = new AudioContext()
-    mediaSource.value = new MediaSource()
-
-    // 5.4 使用 new Audio() 来播放音频流，而不是创建 <audio> 标签
-    audioElement.value = new Audio()
-
-    // 5.5 监听暂停与播放
-    audioElement.value.addEventListener('play', onAudioPlay)
-    audioElement.value.addEventListener('pause', onAudioPause)
-    audioElement.value.addEventListener('ended', onAudioPause)
-
-    // 5.6 为audio添加播放音频URL
-    audioElement.value.src = URL.createObjectURL(mediaSource.value)
-
-    // 5.7 为 mediaSource 添加事件监听
-    mediaSource.value.addEventListener('sourceopen', onSourceOpen, { once: true })
-
-    // 5.8 请求音频流数据
-    fetchAudioStream(messageId)
-
-    // 5.9 标记音频数据已加载并播放音频
-    isAudioLoaded.value = true
-    audioElement.value.play().then(() => {
-      isPlaying.value = true
-    })
-  }
-
-  // 6.定义停止播放音频流函数
   const stopAudioStream = () => {
-    if (audioElement.value) {
-      // 6.1 停止播放
-      if (audioElement.value instanceof HTMLAudioElement) {
-        audioElement.value.pause()
-        audioElement.value.currentTime = 0
-      }
+    runId++
+    controller?.abort()
+    controller = undefined
+    sources.forEach((source) => { source.onended = null; source.stop() })
+    sources.clear()
+    if (context) void context.close().catch(() => undefined)
+    context = undefined
+    audio?.pause()
+    audio = undefined
+    if (objectUrl) URL.revokeObjectURL(objectUrl)
+    objectUrl = undefined
+    isPlaying.value = false
+    if (!isAudioLoaded.value) cached = []
+  }
 
+  const appendPcm = (data: Record<string, any>) => {
+    const samples = decoder.decode(data.audio)
+    if (!samples.length || !context) return
+    const buffer = context.createBuffer(1, samples.length, data.sample_rate || 24000)
+    buffer.getChannelData(0).set(samples)
+    const source = context.createBufferSource()
+    source.buffer = buffer
+    source.connect(context.destination)
+    sources.add(source)
+    source.onended = () => {
+      sources.delete(source)
+      if (completed && !sources.size) isPlaying.value = false
+    }
+    playAt = Math.max(playAt, context.currentTime + 0.02)
+    source.start(playAt)
+    playAt += buffer.duration
+    isPlaying.value = true
+  }
+
+  const finish = async () => {
+    if (!cached.length) throw new Error('服务端未返回音频数据')
+    completed = true
+    isAudioLoaded.value = true
+    const mp3 = cached.filter((data) => data.format !== 'pcm16').map((data) => {
+      const binary = atob(data.audio)
+      return Uint8Array.from(binary, (character) => character.charCodeAt(0))
+    })
+    if (mp3.length) {
+      objectUrl = URL.createObjectURL(new Blob(mp3, { type: 'audio/mpeg' }))
+      audio = new Audio(objectUrl)
+      audio.onended = () => { isPlaying.value = false }
+      await audio.play()
+      isPlaying.value = true
+    } else if (!sources.size) {
       isPlaying.value = false
     }
   }
 
-  // 7.定义音频开始播放监听处理器
-  const onAudioPlay = () => {
-    isPlaying.value = true
+  const startAudioStream = async (messageId: string) => {
+    stopAudioStream()
+    const currentRun = runId
+    completed = false
+    playAt = 0
+    decoder = new Pcm16Decoder()
+    controller = new AbortController()
+    const signal = controller.signal
+    try {
+      context = new AudioContext()
+      await context.resume()
+      if (currentRun !== runId) return
+      if (isAudioLoaded.value) {
+        cached.filter((data) => data.format === 'pcm16').forEach(appendPcm)
+        await finish()
+        return
+      }
+      await handleMessageToAudio(messageId, ({ event, data }) => {
+        if (currentRun !== runId) return
+        if (event === 'error') throw new Error(data.message || '语音生成失败')
+        if (event === 'tts_message') {
+          cached.push(data)
+          if (data.format === 'pcm16') appendPcm(data)
+        } else if (event === 'tts_end') {
+          completed = true
+        }
+      }, signal)
+      if (currentRun !== runId) return
+      if (!completed) throw new Error('音频流提前结束，请重新尝试')
+      await finish()
+    } catch (error) {
+      if (currentRun !== runId) return
+      const cancelled = signal.aborted
+      stopAudioStream()
+      isAudioLoaded.value = false
+      cached = []
+      if (!cancelled) Message.error(error instanceof Error ? error.message : '音频播放失败')
+    }
   }
 
-  // 8.定义音频停止播放监听函数
-  const onAudioPause = () => {
-    isPlaying.value = false
-  }
-
-
-  return {
-    isAudioLoaded,
-    isPlaying,
-    textToAudioLoading,
-    startAudioStream,
-    stopAudioStream,
-  }
+  onBeforeUnmount(() => { stopAudioStream(); cached = [] })
+  return { isAudioLoaded, isPlaying, textToAudioLoading, startAudioStream, stopAudioStream }
 }

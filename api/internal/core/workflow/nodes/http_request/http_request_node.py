@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/26 17:32
-@Author  : thezehui@gmail.com
-@File    : http_request_node.py
-"""
 import time
 from typing import Optional
 
@@ -59,6 +54,7 @@ class HttpRequestNode(BaseNode):
                 self.node_data.url,
                 headers=inputs_dict[HttpRequestInputType.HEADERS],
                 params=inputs_dict[HttpRequestInputType.PARAMS],
+                timeout=(10, 60),
             )
         else:
             # 5.其他请求方法需携带body参数
@@ -67,6 +63,7 @@ class HttpRequestNode(BaseNode):
                 headers=inputs_dict[HttpRequestInputType.HEADERS],
                 params=inputs_dict[HttpRequestInputType.PARAMS],
                 data=inputs_dict[HttpRequestInputType.BODY],
+                timeout=(10, 60),
             )
 
         # 6.获取响应文本和状态码

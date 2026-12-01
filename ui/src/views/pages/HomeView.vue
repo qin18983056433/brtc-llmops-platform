@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// @ts-ignore
 import { DynamicScroller, DynamicScrollerItem } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import { nextTick, onMounted, ref } from 'vue'
@@ -33,7 +32,7 @@ const message_id = ref('')
 const scroller = ref<any>(null)
 const scrollHeight = ref(0)
 const accountStore = useAccountStore()
-const opening_questions = ['什么是博睿AI开发培训?', '我想创建一个AI应用', '能介绍下什么是RAG吗?']
+const opening_questions = ['这个平台可以做什么?', '我想创建一个AI应用', '能介绍下什么是RAG吗?']
 const { suggested_questions, handleGenerateSuggestedQuestions } = useGenerateSuggestedQuestions()
 const { loading: assistantAgentChatLoading, handleAssistantAgentChat } = useAssistantAgentChat()
 const {
@@ -120,7 +119,7 @@ const handleSubmit = async () => {
     const event = event_response?.event
     const data = event_response?.data
     const event_id = data?.id
-    let agent_thoughts = messages.value[0].agent_thoughts
+    const agent_thoughts = messages.value[0].agent_thoughts
 
     // 5.8 初始化数据检测与赋值
     if (message_id.value === '' && data?.message_id) {
@@ -363,7 +362,7 @@ onMounted(async () => {
       >
         <div class="mb-9">
           <div class="text-[40px] font-bold text-gray-700 mt-[52px] mb-4">
-            Hi，我是博睿 AI 应用构建器
+            Hi，我是 AI 应用构建器
           </div>
           <div class="text-[30px] font-bold text-gray-700 mb-2">
             你的专属
@@ -371,8 +370,7 @@ onMounted(async () => {
             开发平台
           </div>
           <div class="text-base text-gray-700">
-            说出你的创意，我可以快速帮你创建专属应用，一键轻松分享给朋友，也可以一键发布到博睿
-            LLMOps 平台、微信等多个渠道。
+            说出你的创意，我可以快速帮你创建专属应用，一键轻松分享给朋友，也可以一键发布到微信等多个渠道。
           </div>
         </div>
         <!-- 开场AI对话消息 -->
@@ -389,9 +387,9 @@ onMounted(async () => {
             <div
               class="bg-white border border-gray-200 text-gray-700 px-4 py-3 rounded-2xl break-all leading-7"
             >
-              <div class="font-bold">你好，欢迎来到博睿LLMOps🎉</div>
+              <div class="font-bold">你好，欢迎来到LLMOps🎉</div>
               <div class="">
-                博睿LLMOps是新一代大模型 AI 应用开发平台。无论你是否有编程基础，都可以快速搭建出各种
+                LLMOps是新一代大模型 AI 应用开发平台。无论你是否有编程基础，都可以快速搭建出各种
                 AI 应用，并一键发布到各大社交平台，或者轻松部署到自己的网站。
               </div>
               <ul class="list-disc pl-6">
@@ -405,7 +403,7 @@ onMounted(async () => {
                 <li>你也可以直接发送“我想做一个应用”，我可以帮你快速创建应用。</li>
                 <li>你也可以向我提问有关课程的问题，我可以快速替你解答。</li>
               </ul>
-              <div class="">如果你还有其他博睿LLMOps使用问题，也欢迎随时问我！</div>
+              <div class="">如果你还有其他LLMOps使用问题，也欢迎随时问我！</div>
             </div>
             <!-- 开场白建议问题 -->
             <div class="flex flex-col gap-2">

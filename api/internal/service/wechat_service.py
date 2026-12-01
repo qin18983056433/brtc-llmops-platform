@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/01/19 17:21
-@Author  : thezehui@gmail.com
-@File    : wechat_service.py
-"""
 from dataclasses import dataclass
 from threading import Thread
 from typing import Any

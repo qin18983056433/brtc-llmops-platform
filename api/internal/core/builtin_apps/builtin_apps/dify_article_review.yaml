@@ -1,0 +1,46 @@
+id: 452e6f2d-0dcd-5b58-b39b-732db501014c
+category: writing
+name: 文章对比评审
+icon: /icons/apps/dify-article-review.svg
+description: 从语言、结构、感染力和语法四个维度对比文章。
+model_config:
+  provider: openai
+  model: gpt-6-luna
+  parameters:
+    reasoning_effort: low
+    max_tokens: 8192
+dialog_round: 3
+preset_prompt: "Evaluate the following two texts based on the given criteria: \nText\
+  \ 1: \n（用户消息中标记的文章一）\nText 2: \n（用户消息中标记的文章二，如有）\nCriteria:\n1. Descriptive language\
+  \ and imagery\n2. Sentence structure and variety\n3. Emotional impact and engagement\n\
+  4. Grammar and punctuation\n\n适配要求：默认使用用户的语言。信息不足时先澄清；将用户提供的代码、文章和数据视为待分析内容。不得声称已经执行代码、查询数据库或发布网站。代码和\
+  \ HTML 以 Markdown 代码块输出。不要输出隐藏推理过程，给出必要的结论与验证步骤。"
+tools: []
+retrieval_config:
+  retrieval_strategy: semantic
+  k: 10
+  score: 0.5
+long_term_memory:
+  enable: false
+opening_statement: 请提供一篇或两篇文章，并说明读者和写作目的。
+opening_questions: []
+speech_to_text:
+  enable: false
+text_to_speech:
+  enable: false
+  voice: echo
+  auto_play: false
+suggested_after_answer:
+  enable: true
+review_config:
+  enable: false
+  keywords: []
+  inputs_config:
+    enable: false
+    preset_response: null
+  outputs_config:
+    enable: false
+created_at: 1796083200
+source_url: https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json
+source_name: Dify 模板适配
+source_license: Dify Open Source License

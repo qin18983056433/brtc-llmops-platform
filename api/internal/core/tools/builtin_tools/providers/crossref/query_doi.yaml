@@ -1,0 +1,4 @@
+name: query_doi
+label: 查询 DOI
+description: 按标题或 DOI 查询文献元数据；无需密钥，需要网络。
+params: []

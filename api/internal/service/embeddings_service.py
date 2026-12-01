@@ -1,14 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/8/30 13:35
-@Author  : thezehui@gmail.com
-@File    : embeddings_service.py
-"""
 from dataclasses import dataclass
+from threading import Lock
 
 import tiktoken
-from injector import inject
+from injector import inject, singleton
 from langchain.embeddings import CacheBackedEmbeddings
 from langchain_community.storage import RedisStore
 from langchain_core.embeddings import Embeddings
@@ -17,6 +13,7 @@ from redis import Redis
 
 
 @inject
+@singleton
 @dataclass
 class EmbeddingsService:
     """文本嵌入模型服务"""
@@ -27,19 +24,21 @@ class EmbeddingsService:
     def __init__(self, redis: Redis):
         """构造函数，初始化文本嵌入模型客户端、存储器、缓存客户端"""
         self._store = RedisStore(client=redis)
-        # self._embeddings = HuggingFaceEmbeddings(
-        #     model_name="Alibaba-NLP/gte-multilingual-base",
-        #     cache_folder=os.path.join(os.getcwd(), "internal", "core", "embeddings"),
-        #     model_kwargs={
-        #         "trust_remote_code": True,
-        #     }
-        # )
-        self._embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-        self._cache_backed_embeddings = CacheBackedEmbeddings.from_bytes_store(
-            self._embeddings,
-            self._store,
-            namespace="embeddings",
-        )
+        self._embeddings = None
+        self._cache_backed_embeddings = None
+        self._initialization_lock = Lock()
+
+    def _initialize_embeddings(self):
+        # One client pair per process; concurrent first requests cannot create duplicates.
+        with self._initialization_lock:
+            if self._cache_backed_embeddings is not None:
+                return
+            embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+            cached = CacheBackedEmbeddings.from_bytes_store(
+                embeddings, self._store, namespace="embeddings",
+            )
+            self._embeddings = embeddings
+            self._cache_backed_embeddings = cached
 
     @classmethod
     def calculate_token_count(cls, query: str) -> int:
@@ -53,8 +52,10 @@ class EmbeddingsService:
 
     @property
     def embeddings(self) -> Embeddings:
+        self._initialize_embeddings()
         return self._embeddings
 
     @property
     def cache_backed_embeddings(self) -> CacheBackedEmbeddings:
+        self._initialize_embeddings()
         return self._cache_backed_embeddings

@@ -1,19 +1,16 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/25 16:50
-@Author  : thezehui@gmail.com
-@File    : oauth_service.py
-"""
 import os
+import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
 from flask import request
 from injector import inject
+from itsdangerous import URLSafeTimedSerializer, BadSignature
 
-from internal.exception import NotFoundException
+from internal.exception import NotFoundException, FailException
 from internal.model import AccountOAuth
 from pkg.oauth import OAuth, GithubOAuth
 from pkg.sqlalchemy import SQLAlchemy
@@ -29,6 +26,21 @@ class OAuthService(BaseService):
     db: SQLAlchemy
     jwt_service: JwtService
     account_service: AccountService
+
+    @classmethod
+    def state_serializer(cls, provider_name: str):
+        secret = os.getenv("JWT_SECRET_KEY")
+        if not secret:
+            raise FailException("未配置 JWT_SECRET_KEY，无法启用第三方登录")
+        return URLSafeTimedSerializer(secret, salt=f"oauth-state:{provider_name}")
+
+    @classmethod
+    def authorization_url(cls, provider_name: str) -> str:
+        oauth = cls.get_oauth_by_provider_name(provider_name)
+        if not oauth.client_id or not oauth.client_secret or not oauth.redirect_uri:
+            raise FailException("第三方登录配置不完整，请联系管理员")
+        state = cls.state_serializer(provider_name).dumps(secrets.token_urlsafe(32))
+        return oauth.get_authorization_url(state=state)
 
     @classmethod
     def get_all_oauth(cls) -> dict[str, OAuth]:
@@ -56,8 +68,13 @@ class OAuthService(BaseService):
 
         return oauth
 
-    def oauth_login(self, provider_name: str, code: str) -> dict[str, Any]:
+    def oauth_login(self, provider_name: str, code: str, state: str) -> dict[str, Any]:
         """第三方OAuth授权认证登录，返回授权凭证以及过期时间"""
+        try:
+            self.state_serializer(provider_name).loads(state, max_age=600)
+        except BadSignature:
+            raise FailException("第三方登录校验失败或已超时，请重新发起登录")
+
         # 1.根据传递的provider_name获取oauth
         oauth = self.get_oauth_by_provider_name(provider_name)
 

@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/29 11:04
-@Author  : thezehui@gmail.com
-@File    : app_entity.py
-"""
 from enum import Enum
 
 # 生成icon描述提示词模板
@@ -33,12 +28,9 @@ class AppConfigType(str, Enum):
 DEFAULT_APP_CONFIG = {
     "model_config": {
         "provider": "openai",
-        "model": "gpt-4o-mini",
+        "model": "gpt-6-luna",
         "parameters": {
-            "temperature": 0.5,
-            "top_p": 0.85,
-            "frequency_penalty": 0.2,
-            "presence_penalty": 0.2,
+            "reasoning_effort": "low",
             "max_tokens": 8192,
         },
     },

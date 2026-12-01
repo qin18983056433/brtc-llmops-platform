@@ -1,2 +1,8 @@
 .idea
 .vscode
+node_modules/
+dist/
+coverage/
+*.local
+*.log
+.git/

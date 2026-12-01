@@ -6,6 +6,12 @@
 #
 --index-url https://mirrors.cloud.tencent.com/pypi/simple
 
+# Native document readers used instead of optional unstructured OCR stacks.
+openpyxl==3.1.5
+et-xmlfile==2.0.0
+xlrd==2.0.2
+python-docx==1.2.0
+
 aiofiles==24.1.0
     # via unstructured-client
 aiohappyeyeballs==2.4.4
@@ -567,3 +573,9 @@ yarl==1.18.3
 
 # The following packages are considered to be unsafe in a requirements file:
 # setuptools
+
+# MCP JSON Schema validation
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1

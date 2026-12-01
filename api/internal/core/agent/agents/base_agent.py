@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/01 15:35
-@Author  : thezehui@gmail.com
-@File    : base_agent.py
-"""
 import uuid
 from abc import abstractmethod
 from threading import Thread
@@ -128,10 +123,15 @@ class BaseAgent(Serializable, Runnable):
         input["iteration_count"] = input.get("iteration_count", 0)
 
         # 3.创建子线程并执行
-        thread = Thread(
-            target=self._agent.invoke,
-            args=(input,)
-        )
+        def run():
+            try:
+                self._agent.invoke(input, config=config, **kwargs)
+            except Exception as error:
+                self._agent_queue_manager.publish_error(input["task_id"], str(error))
+            finally:
+                self._agent_queue_manager.stop_listen(input["task_id"])
+
+        thread = Thread(target=run, daemon=True)
         thread.start()
 
         # 4.调用队列管理器监听数据并返回迭代器

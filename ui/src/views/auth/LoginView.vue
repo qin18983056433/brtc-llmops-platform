@@ -8,7 +8,7 @@ import LoginForm from './components/LoginForm.vue'
   <div class="flex h-screen bg-white">
     <!-- 顶部站点Logo -->
     <div class="fixed top-6 left-[22px] inline-flex items-center">
-      <div class="bg-gray-300 h-8 leading-8 px-2 z-50">博睿AI，成就高薪职业梦想</div>
+      <div class="bg-gray-300 h-8 leading-8 px-2 z-50">LLMOps</div>
     </div>
     <!-- 左侧banner -->
     <login-banner />
@@ -19,7 +19,7 @@ import LoginForm from './components/LoginForm.vue'
       <!-- 底部footer -->
       <div class="absolute right-0 bottom-0 w-full">
         <footer class="flex items-center justify-center h-10 text-gray-600 text-center">
-          博睿AI，成就高薪职业梦想(这里可以是备案号码)
+          LLMOps · AI 应用开发平台
         </footer>
       </div>
     </div>

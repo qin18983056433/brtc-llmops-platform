@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/25 22:39
-@Author  : thezehui@gmail.com
-@File    : start_entity.py
-"""
 from langchain_core.pydantic_v1 import Field
 
 from internal.core.workflow.entities.node_entity import BaseNodeData

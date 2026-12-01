@@ -87,6 +87,7 @@ const compiledMarkdown = computed(() => {
         <div v-if="props.enable_text_to_speech" class="flex items-center gap-2">
           <template v-if="textToAudioLoading">
             <icon-loading class="hidden group-hover:block text-gray-500" />
+            <icon-pause title="停止合成语音" class="hidden group-hover:block text-gray-500 cursor-pointer" @click="stopAudioStream" />
           </template>
           <template v-else>
             <icon-pause
@@ -96,6 +97,7 @@ const compiledMarkdown = computed(() => {
             />
             <icon-play-circle
               v-else
+              title="播放 AI 合成语音"
               class="hidden group-hover:block text-gray-400 cursor-pointer hover:text-gray-700"
               @click="() => startAudioStream(props.message_id)"
             />

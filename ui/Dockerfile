@@ -1,15 +1,15 @@
 # 使用官方 Node.js 镜像作为基础镜像
-FROM node:20 as builder
+FROM node:24 AS builder
 
 # 设置工作目录
 WORKDIR /app/web
 
-# 将 package.json 和 yarn.lock 拷贝到镜像内
+# 使用 npm 锁文件安装可重复的 Linux 构建依赖
 COPY package.json .
-COPY yarn.lock .
+COPY package-lock.json .
 
-# 使用 yarn 安装依赖
-RUN yarn install
+# 使用 npm 安装锁定依赖
+RUN npm ci
 
 # 将项目代码拷贝到容器中
 COPY . .
@@ -18,7 +18,7 @@ COPY . .
 ENV VITE_API_PREFIX=/api
 
 # 构建/编译项目
-RUN yarn build
+RUN npm run build
 
 # 二阶段使用 Nginx 来部署 Vue 静态页面
 FROM nginx:alpine as production

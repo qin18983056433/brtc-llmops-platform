@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/02 15:30
-@Author  : thezehui@gmail.com
-@File    : language_model_service.py
-"""
 import logging
 import mimetypes
 import os
@@ -16,7 +11,7 @@ from injector import inject
 
 from internal.core.language_model import LanguageModelManager
 from internal.core.language_model.entities.model_entity import BaseLanguageModel
-from internal.exception import NotFoundException
+from internal.exception import NotFoundException, FailException
 from internal.lib.helper import convert_model_to_dict
 from pkg.sqlalchemy import SQLAlchemy
 from .base_service import BaseService
@@ -95,6 +90,9 @@ class LanguageModelService(BaseService):
 
         # 6.读取icon的类型
         mimetype, _ = mimetypes.guess_type(icon_path)
+        # Windows registry can incorrectly map SVG to image/svg.
+        if icon_path.lower().endswith(".svg"):
+            mimetype = "image/svg+xml"
         mimetype = mimetype or "application/octet-stream"
 
         # 7.读取icon的字节数据
@@ -123,14 +121,14 @@ class LanguageModelService(BaseService):
                 metadata=model_entity.metadata,
             )
         except Exception as error:
-            logging.error("获取模型失败, 错误信息: $(error)s", {"error": error}, exc_info=True)
-            return self.load_default_language_model()
+            logging.error("获取模型失败, 错误信息: %(error)s", {"error": error}, exc_info=True)
+            raise FailException("模型加载失败，请检查提供商、模型名称和调用参数") from error
 
     def load_default_language_model(self) -> BaseLanguageModel:
         """加载默认的大语言模型，在模型管理器中获取不到模型或者出错时使用默认模型进行兜底"""
         # 1.获取openai服务提供者与模型类
         provider = self.language_model_manager.get_provider("openai")
-        model_entity = provider.get_model_entity("gpt-4o-mini")
+        model_entity = provider.get_model_entity("gpt-6-luna")
         model_class = provider.get_model_class(model_entity.model_type)
 
         # bug:原先写法使用的是LangChain封装的LLM类，需要替换成自定义封装的类，否则会识别到模型不存在features
@@ -139,8 +137,7 @@ class LanguageModelService(BaseService):
         # 2.实例化模型并返回
         return model_class(
             **model_entity.attributes,
-            temperature=1,
-            max_tokens=8192,
+            **{parameter.name: parameter.default for parameter in model_entity.parameters},
             features=model_entity.features,
             metadata=model_entity.metadata,
         )

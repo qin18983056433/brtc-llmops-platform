@@ -1,15 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/01 22:55
-@Author  : thezehui@gmail.com
-@File    : chat.py
-"""
-from langchain_community.chat_models.tongyi import ChatTongyi
-
-from internal.core.language_model.entities.model_entity import BaseLanguageModel
+import os
+from internal.core.language_model.providers.openai.chat import Chat as OpenAIChat
 
 
-class Chat(ChatTongyi, BaseLanguageModel):
+class Chat(OpenAIChat):
     """通义千问聊天模型"""
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, api_key=os.getenv("DASHSCOPE_API_KEY"),
+                         base_url=os.getenv("DASHSCOPE_API_BASE", "https://dashscope.aliyuncs.com/compatible-mode/v1"),
+                         **kwargs)

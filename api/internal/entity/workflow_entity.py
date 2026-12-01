@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/11/28 14:37
-@Author  : thezehui@gmail.com
-@File    : workflow_entity.py
-"""
 from enum import Enum
 
 

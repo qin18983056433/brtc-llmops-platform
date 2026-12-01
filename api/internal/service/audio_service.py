@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2025/01/13 9:33
-@Author  : thezehui@gmail.com
-@File    : audio_service.py
-"""
 import base64
 import json
 import logging
@@ -16,6 +11,8 @@ from uuid import UUID
 
 from injector import inject
 from openai import OpenAI
+from internal.lib.model_clients import openai_client
+from internal.lib.realtime_speech import speech_chunks
 from werkzeug.datastructures import FileStorage
 
 from internal.exception import NotFoundException, FailException
@@ -39,14 +36,13 @@ class AudioService(BaseService):
         # 1.提取音频文件，并将音频文件转换成FileContent类型
         file_content = audio.stream.read()
         audio_file = BytesIO(file_content)
-        audio_file.name = "recording.wav"
+        audio_file.name = audio.filename or "recording.wav"
 
         # 2.创建OpenAI客户端，并调用whisper服务将音频转换成文字
-        client = self._get_openai_client()
-        transcription = client.audio.transcriptions.create(
-            model="whisper-1",
-            file=audio_file,
-        )
+        with self._get_openai_client() as client:
+            transcription = client.audio.transcriptions.create(
+                model=os.getenv("TRANSCRIPTION_MODEL", "gpt-transcribe"), file=audio_file,
+            )
 
         # 3.返回识别的文字内容
         return transcription.text
@@ -72,9 +68,9 @@ class AudioService(BaseService):
             app = self.get(App, conversation.app_id)
             if not app:
                 raise NotFoundException("该消息会话归属应用不存在或校验失败，请核实后重试")
-            if message.invoke_from == InvokeFrom.DEBUGGER is True and app.account_id != account.id:
+            if message.invoke_from == InvokeFrom.DEBUGGER and app.account_id != account.id:
                 raise NotFoundException("该消息会话归属的应用不存在或校验失败，请核实后重试")
-            if message.invoke_from == InvokeFrom.WEB_APP is False and app.status != AppStatus.PUBLISHED:
+            if message.invoke_from == InvokeFrom.WEB_APP and app.status != AppStatus.PUBLISHED:
                 raise NotFoundException("该消息会话归属的应用未发布，请核实后重试")
 
             app_config: Union[AppConfig, AppConfigVersion] = (
@@ -92,39 +88,30 @@ class AudioService(BaseService):
         if enable is False:
             raise FailException("该应用未开启文字转语音功能，请核实后重试")
 
-        # 6.调用tts服务将消息answer转换成流式事件输出语音
-        try:
-            client = self._get_openai_client()
-            response = client.audio.speech.with_streaming_response.create(
-                model="tts-1",
-                voice=voice,
-                response_format="mp3",
-                input=message.answer.strip(),
-            )
-        except Exception as error:
-            logging.error("文字转语音失败: %(error)s", {"error": error}, exc_info=True)
-            raise FailException("文字转语音失败，请稍后重试")
-
-        # 6.定义内部函数实现流式事件输出
         def tts() -> Generator:
-            """内部函数，从response中获取音频流式事件输出数据"""
-            common_data = {
-                "conversation_id": str(conversation.id),
-                "message_id": str(message.id),
-                "audio": "",
-            }
-            for chunk in response.__enter__().iter_bytes(1024):
-                data = {**common_data, "audio": base64.b64encode(chunk).decode("utf-8")}
-                yield f"event: tts_message\ndata: {json.dumps(data)}\n\n"
-            yield f"event: tts_end\ndata: {json.dumps(common_data)}\n\n"
+            common = {"conversation_id": str(conversation.id), "message_id": str(message.id), "audio": ""}
+            try:
+                if os.getenv("SPEECH_API_MODE", "realtime") == "speech":
+                    with self._get_openai_client() as client:
+                        with client.audio.speech.with_streaming_response.create(
+                            model=os.getenv("LEGACY_SPEECH_MODEL", "tts-1"), voice=voice,
+                            response_format="mp3", input=message.answer.strip(),
+                        ) as response:
+                            for chunk in response.iter_bytes(1024):
+                                data = {**common, "audio": base64.b64encode(chunk).decode("ascii"), "format": "mp3"}
+                                yield f"event: tts_message\ndata: {json.dumps(data)}\n\n"
+                else:
+                    for audio in speech_chunks(message.answer.strip(), voice):
+                        data = {**common, "audio": audio, "format": "pcm16", "sample_rate": 24000}
+                        yield f"event: tts_message\ndata: {json.dumps(data)}\n\n"
+                yield f"event: tts_end\ndata: {json.dumps(common)}\n\n"
+            except Exception:
+                logging.exception("文字转语音失败")
+                data = {**common, "message": "语音生成失败，请检查模型权限和 Realtime WebSocket 接口配置"}
+                yield f"event: error\ndata: {json.dumps(data)}\n\n"
 
-        # 7.调用tts函数流式事件输出语音数据
         return tts()
 
     @classmethod
     def _get_openai_client(cls) -> OpenAI:
-        """获取OpenAI客户端"""
-        return OpenAI(
-            api_key=os.environ.get("OPENAI_API_KEY"),
-            base_url=os.environ.get("OPENAI_API_BASE"),
-        )
+        return openai_client()

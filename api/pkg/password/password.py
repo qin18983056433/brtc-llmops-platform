@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/25 22:40
-@Author  : thezehui@gmail.com
-@File    : password.py
-"""
 import base64
 import binascii
 import hashlib

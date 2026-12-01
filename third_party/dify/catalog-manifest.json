@@ -1,0 +1,102 @@
+{
+  "dify_ref": "7b7da04c7fc136ee45ef6d47473befc57cfa1f6b",
+  "plugins_ref": "b304a4e08e8eee405bf582aa0a04724724f7f429",
+  "catalog_sha256": "fba67c8e529d18eeff3a1a9f63aa2b86a2b55dc8d70f4775a0a553fe2433d505",
+  "apps": [
+    {
+      "source_id": "b53545b1-79ea-4da3-b31a-c39391c6f041",
+      "source_name": "Website Generator",
+      "local_id": "4862448a-9ed4-5ff8-bc78-8101336460bb",
+      "local_name": "单页网站生成器",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "cae337e6-aec5-4c7b-beca-d6f1a808bd5e",
+      "source_name": "Python bug fixer",
+      "local_id": "37dd6d25-50da-5ad5-8aec-efa1cce6d216",
+      "local_name": "Python 代码修复助手",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "d077d587-b072-4f2c-b631-69ed1e7cdc0f",
+      "source_name": "Code Interpreter",
+      "local_id": "5c8438a0-7e64-5e72-abd9-8cc32886ab87",
+      "local_name": "代码讲解助手",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "a747f7b4-c48b-40d6-b313-5e628232c05f",
+      "source_name": "Article Grading Bot",
+      "local_id": "452e6f2d-0dcd-5b58-b39b-732db501014c",
+      "local_name": "文章对比评审",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "050ef42e-3e0c-40c1-a6b6-a64f2c49d744",
+      "source_name": "SQL Creator",
+      "local_id": "09be2990-86fa-532a-aaa0-a95fdfd222d4",
+      "local_name": "SQL 生成助手",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "4006c4b2-0735-4f37-8dbb-fb1a8c5bd87a",
+      "source_name": "Code Converter",
+      "local_id": "a337da77-d1bd-5c0a-a77a-f83fc7cdbdbf",
+      "local_name": "代码语言转换助手",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    },
+    {
+      "source_id": "127efead-8944-4e20-ba9d-12402eb345e0",
+      "source_name": "AI Front-end interviewer",
+      "local_id": "21f33ec9-8e3f-564a-a0e7-46c847788d72",
+      "local_name": "前端模拟面试官",
+      "source_url": "https://github.com/langgenius/dify/blob/7b7da04c7fc136ee45ef6d47473befc57cfa1f6b/api/constants/recommended_apps.json"
+    }
+  ],
+  "providers": [
+    {
+      "name": "maths",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/maths",
+      "tools": [
+        "eval_expression"
+      ]
+    },
+    {
+      "name": "json_process",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/json_process",
+      "tools": [
+        "parse"
+      ]
+    },
+    {
+      "name": "regex",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/regex",
+      "tools": [
+        "regex_extract"
+      ]
+    },
+    {
+      "name": "arxiv",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/arxiv",
+      "tools": [
+        "arxiv_search"
+      ]
+    },
+    {
+      "name": "crossref",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/crossref",
+      "tools": [
+        "query_title",
+        "query_doi"
+      ]
+    },
+    {
+      "name": "hackernews",
+      "source_url": "https://github.com/langgenius/dify-official-plugins/tree/b304a4e08e8eee405bf582aa0a04724724f7f429/tools/hackernews",
+      "tools": [
+        "get_top_stories",
+        "get_story_info"
+      ]
+    }
+  ]
+}

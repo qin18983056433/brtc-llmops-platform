@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/4/5 18:50
-@Author  : thezehui@gmail.com
-@File    : default_config.py
-"""
 # 应用默认配置项
 DEFAULT_CONFIG = {
     # wft配置
@@ -40,4 +35,5 @@ DEFAULT_CONFIG = {
 
     # 辅助Agent智能体应用id
     "ASSISTANT_AGENT_ID": "6774fcef-b594-8008-b30c-a05b8190afe6",
+    "ASSISTANT_AGENT_MODEL": "gpt-6.1-terra",
 }

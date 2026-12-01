@@ -1,14 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/3/29 15:01
-@Author  : thezehui@gmail.com
-@File    : router.py
-"""
 from dataclasses import dataclass
 
 from flask import Flask, Blueprint
 from injector import inject
+
+from internal.handler.mcp_handler import McpHandler
 
 from internal.handler import (
     AppHandler,
@@ -41,6 +38,7 @@ from internal.handler import (
 @dataclass
 class Router:
     """路由"""
+    mcp_handler: McpHandler
     app_handler: AppHandler
     builtin_tool_handler: BuiltinToolHandler
     api_tool_handler: ApiToolHandler
@@ -492,6 +490,15 @@ class Router:
             methods=["GET", "POST"],
             view_func=self.wechat_handler.wechat,
         )
+
+        # Account-scoped remote MCP service management.
+        bp.add_url_rule("/mcp-servers", endpoint="mcp_list", view_func=self.mcp_handler.list)
+        bp.add_url_rule("/mcp-servers", endpoint="mcp_create", methods=["POST"], view_func=self.mcp_handler.create)
+        bp.add_url_rule("/mcp-servers/test", methods=["POST"], view_func=self.mcp_handler.test)
+        bp.add_url_rule("/mcp-servers/<uuid:provider_id>", methods=["POST"], view_func=self.mcp_handler.update)
+        bp.add_url_rule("/mcp-servers/<uuid:provider_id>/sync", methods=["POST"], view_func=self.mcp_handler.sync)
+        bp.add_url_rule("/mcp-servers/<uuid:provider_id>/toggle", methods=["POST"], view_func=self.mcp_handler.toggle)
+        bp.add_url_rule("/mcp-servers/<uuid:provider_id>/delete", methods=["POST"], view_func=self.mcp_handler.delete)
 
         # 19.在应用上注册蓝图
         app.register_blueprint(bp)

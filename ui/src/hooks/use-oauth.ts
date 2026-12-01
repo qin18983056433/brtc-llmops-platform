@@ -13,6 +13,9 @@ export const useProvider = () => {
       loading.value = true
       const resp = await provider(provider_name)
       redirect_url.value = resp.data.redirect_url
+      const state = new URL(redirect_url.value).searchParams.get('state')
+      if (!state) throw new Error('服务端未返回登录校验参数')
+      sessionStorage.setItem(`oauth_state:${provider_name}`, state)
     } finally {
       loading.value = false
     }
@@ -27,10 +30,10 @@ export const useAuthorize = () => {
   const authorization = ref<Record<string, any>>({})
 
   // 2.定义第三方授权认证处理器
-  const handleAuthorize = async (provider_name: string, code: string) => {
+  const handleAuthorize = async (provider_name: string, code: string, state: string) => {
     try {
       loading.value = true
-      const resp = await authorize(provider_name, code)
+      const resp = await authorize(provider_name, code, state)
       Message.success('登录成功，正在跳转')
       authorization.value = resp.data
     } finally {

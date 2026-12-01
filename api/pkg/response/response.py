@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/4/1 19:30
-@Author  : thezehui@gmail.com
-@File    : response.py
-"""
 from dataclasses import field, dataclass
 from typing import Any, Union, Generator
 
@@ -21,9 +16,9 @@ class Response:
     data: Any = field(default_factory=dict)
 
 
-def json(data: Response = None):
+def json(data: Response = None, status: int = 200):
     """基础的响应接口"""
-    return jsonify(data), 200
+    return jsonify(data), status
 
 
 def success_json(data: Any = None):

@@ -138,7 +138,7 @@ watch(
                   size="mini"
                   type="text"
                   class="!text-gray-700 flex-shrink-0"
-                  @click="() => removeFormInputField(idx)"
+                  @click="() => removeFormInputField(Number(idx))"
                 >
                   <template #icon>
                     <icon-close />

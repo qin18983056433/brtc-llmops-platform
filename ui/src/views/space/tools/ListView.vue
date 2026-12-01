@@ -45,7 +45,7 @@ const {
   paginator,
   api_tool_providers,
   loadApiToolProviders,
-} = useGetApiToolProvidersWithPage()
+} = useGetApiToolProvidersWithPage('api')
 const { handleDelete: handleDeleteApiToolProvider } = useDeleteApiToolProvider()
 const {
   loading: updateApiToolProviderLoading,
@@ -88,7 +88,7 @@ const tools = computed(() => {
       }
     }
     return available_tools
-  } catch (e) {
+  } catch {
     return []
   }
 })

@@ -1,10 +1,6 @@
+import os
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/4/4 16:39
-@Author  : thezehui@gmail.com
-@File    : conftest.py.py
-"""
 import pytest
 from sqlalchemy.orm import sessionmaker, scoped_session
 
@@ -23,7 +19,7 @@ def app():
 def client(app):
     """获取Flask应用的测试应用，并返回"""
     with app.test_client() as client:
-        access_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NmRiMzBkMS0zMTk5LTRlNzktYTBjZC1hYmYxMmZhNjg1OGYiLCJpc3MiOiJsbG1vcHMiLCJleHAiOjE3MzM1MDU2NTR9.HSKjINY58fzengY3BmxIDOnJyACnBnz9NmgVN3y02iI"
+        access_token = os.getenv("TEST_ACCESS_TOKEN", "")
         client.environ_base["HTTP_AUTHORIZATION"] = f"Bearer {access_token}"
         yield client
 

@@ -5,7 +5,7 @@ import {
   useGetBuiltinAppCategories,
   useGetBuiltinApps,
 } from '@/hooks/use-builtin-app'
-import moment from 'moment/moment'
+import StoreCard from '@/components/StoreCard.vue'
 
 // 1.定义页面所需数据
 const category = ref('all')
@@ -44,9 +44,9 @@ onMounted(() => {
         </div>
       </div>
       <!-- 应用分类+搜索框 -->
-      <div class="flex items-center justify-between mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <!-- 左侧分类 -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <a-button
             :type="category === 'all' ? 'secondary' : 'text'"
             class="rounded-lg !text-gray-700 px-3"
@@ -74,50 +74,26 @@ onMounted(() => {
       <!-- 底部应用列表 -->
       <a-row :gutter="[20, 20]" class="flex-1">
         <!-- 有数据的UI状态 -->
-        <a-col v-for="app in filterApps" :key="app.id" :span="6">
-          <a-card hoverable class="cursor-pointer rounded-lg">
-            <!-- 顶部应用名称 -->
-            <div class="flex items-center gap-3 mb-3">
-              <!-- 左侧图标 -->
-              <a-avatar :size="40" shape="square" :image-url="app.icon" />
-              <!-- 右侧App信息 -->
-              <div class="flex flex-1 justify-between">
-                <div class="flex flex-col">
-                  <div class="text-base text-gray-900 font-bold">{{ app.name }}</div>
-                  <div class="text-xs text-gray-500 line-clamp-1">
-                    {{ app.model_config.provider }} · {{ app.model_config.model }}
-                  </div>
-                </div>
-                <!-- 操作按钮 -->
-                <a-dropdown position="br">
-                  <a-button type="text" size="small" class="rounded-lg !text-gray-700">
-                    <template #icon>
-                      <icon-more />
-                    </template>
-                  </a-button>
-                  <template #content>
-                    <a-doption @click="async () => await handleAddBuiltinAppToSpace(app.id)">
-                      添加到工作区
-                    </a-doption>
-                  </template>
-                </a-dropdown>
-              </div>
-            </div>
-            <!-- App的描述信息 -->
-            <div class="leading-[18px] text-gray-500 h-[72px] line-clamp-4 mb-2 break-all">
-              {{ app.description }}
-            </div>
-            <!-- 应用的归属者信息 -->
-            <div class="flex items-center gap-1.5">
-              <a-avatar :size="18" class="bg-blue-700">
-                <icon-user />
-              </a-avatar>
-              <div class="text-xs text-gray-400">
-                博睿 · 发布时间
-                {{ moment(app.created_at * 1000).format('MM-DD HH:mm') }}
-              </div>
-            </div>
-          </a-card>
+        <a-col v-for="app in filterApps" :key="app.id" :xs="24" :sm="12" :lg="8" :xl="6">
+          <store-card
+            :title="app.name"
+            :subtitle="`${app.model_config.provider} · ${app.model_config.model}`"
+            :description="app.description"
+            :icon="app.icon"
+            :created-at="app.created_at"
+          >
+            <template #actions>
+              <a-dropdown position="br">
+                <a-button type="text" size="small" class="rounded-lg !text-gray-500" aria-label="应用操作">
+                  <template #icon><icon-more /></template>
+                </a-button>
+                <template #content>
+                  <a-doption @click="async () => await handleAddBuiltinAppToSpace(app.id)">添加到工作区</a-doption>
+                </template>
+              </a-dropdown>
+            </template>
+            <template #footer>应用模板</template>
+          </store-card>
         </a-col>
         <!-- 没数据的UI状态 -->
         <a-col v-if="filterApps.length === 0" :span="24">

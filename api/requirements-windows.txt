@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Native libmagic DLLs for file type detection on Windows.
+python-magic-bin==0.4.14

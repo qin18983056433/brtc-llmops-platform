@@ -1,14 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/10/24 13:45
-@Author  : thezehui@gmail.com
-@File    : agent_queue_manager.py
-"""
+import logging
+import os
 import queue
 import time
 import uuid
 from queue import Queue
+from threading import RLock
 from typing import Generator
 from uuid import UUID
 
@@ -35,69 +33,60 @@ class AgentQueueManager:
         self.user_id = user_id
         self.invoke_from = invoke_from
         self._queues = {}
+        self._queue_lock = RLock()
+        self._closed_tasks = set()
 
         # 2.内部初始化redis_client
         from app.http.module import injector
         self.redis_client = injector.get(Redis)
 
     def listen(self, task_id: UUID) -> Generator:
-        """监听队列返回的生成式数据"""
-        # 1.定义基础数据记录超时时间、开始时间、最后一次ping通时间
-        listen_timeout = 600
-        start_time = time.time()
-        last_ping_time = 0
-
-        # 2.创建循环队列执行死循环读取数据，直到超时或者数据读取完毕
-        while True:
-            try:
-                # 3.从队列中提取数据并检测数据是否存在，如果存在则使用yield关键字返回
-                item = self.queue(task_id).get(timeout=1)
+        """Drain a task queue, then release it even when the client disconnects."""
+        timeout = float(os.getenv("AGENT_LISTEN_TIMEOUT", "600"))
+        start = time.monotonic()
+        last_ping = start
+        terminating = False
+        task_queue = self.queue(task_id)
+        try:
+            while True:
+                now = time.monotonic()
+                if not terminating and now - start >= timeout:
+                    terminating = True
+                    self.publish(task_id, AgentThought(id=uuid.uuid4(), task_id=task_id, event=QueueEvent.TIMEOUT))
+                elif not terminating and self._is_stopped(task_id):
+                    terminating = True
+                    self.publish(task_id, AgentThought(id=uuid.uuid4(), task_id=task_id, event=QueueEvent.STOP))
+                elif not terminating and now - last_ping >= 10:
+                    self.publish(task_id, AgentThought(id=uuid.uuid4(), task_id=task_id, event=QueueEvent.PING))
+                    last_ping = now
+                try:
+                    item = task_queue.get(timeout=1)
+                except queue.Empty:
+                    continue
                 if item is None:
                     break
                 yield item
-            except queue.Empty:
-                continue
-            finally:
-                # 4.计算获取数据的总耗时
-                elapsed_time = time.time() - start_time
-
-                # 5.每10秒发起一个ping请求
-                if elapsed_time // 10 > last_ping_time:
-                    self.publish(task_id, AgentThought(
-                        id=uuid.uuid4(),
-                        task_id=task_id,
-                        event=QueueEvent.PING,
-                    ))
-                    last_ping_time = elapsed_time // 10
-
-                # 6.判断总耗时是否超时，如果超时则往队列中添加超时事件
-                if elapsed_time >= listen_timeout:
-                    self.publish(task_id, AgentThought(
-                        id=uuid.uuid4(),
-                        task_id=task_id,
-                        event=QueueEvent.TIMEOUT,
-                    ))
-
-                # 7.检测是否停止，如果已经停止则添加停止事件
-                if self._is_stopped(task_id):
-                    self.publish(task_id, AgentThought(
-                        id=uuid.uuid4(),
-                        task_id=task_id,
-                        event=QueueEvent.STOP,
-                    ))
+        finally:
+            with self._queue_lock:
+                self._closed_tasks.add(str(task_id))
+                self._queues.pop(str(task_id), None)
+            try:
+                self.redis_client.delete(self.generate_task_belong_cache_key(task_id))
+            except Exception:
+                logging.warning("清理任务缓存失败，将等待 TTL 过期", exc_info=True)
 
     def stop_listen(self, task_id: UUID) -> None:
-        """停止监听队列信息"""
-        self.queue(task_id).put(None)
+        with self._queue_lock:
+            if str(task_id) not in self._closed_tasks:
+                self.queue(task_id).put(None)
 
     def publish(self, task_id: UUID, agent_thought: AgentThought) -> None:
-        """发布事件信息到队列"""
-        # 1.将事件添加到队列中
-        self.queue(task_id).put(agent_thought)
-
-        # 2.检测事件类型是否为需要停止的类型，涵盖STOP、ERROR、TIMEOUT、AGENT_END
-        if agent_thought.event in [QueueEvent.STOP, QueueEvent.ERROR, QueueEvent.TIMEOUT, QueueEvent.AGENT_END]:
-            self.stop_listen(task_id)
+        with self._queue_lock:
+            if str(task_id) in self._closed_tasks:
+                return
+            self.queue(task_id).put(agent_thought)
+            if agent_thought.event in [QueueEvent.STOP, QueueEvent.ERROR, QueueEvent.TIMEOUT, QueueEvent.AGENT_END]:
+                self.stop_listen(task_id)
 
     def publish_error(self, task_id: UUID, error) -> None:
         """发布错误信息到队列"""
@@ -110,6 +99,8 @@ class AgentQueueManager:
 
     def _is_stopped(self, task_id: UUID) -> bool:
         """检测任务是否停止"""
+        if str(task_id) in self._closed_tasks:
+            return True
         task_stopped_cache_key = self.generate_task_stopped_cache_key(task_id)
         result = self.redis_client.get(task_stopped_cache_key)
 
@@ -119,28 +110,29 @@ class AgentQueueManager:
 
     def queue(self, task_id: UUID) -> Queue:
         """根据传递的task_id获取对应的任务队列信息"""
-        # 1.从队列字典中获取对应的任务队列
-        q = self._queues.get(str(task_id))
+        with self._queue_lock:
+            # 1.从队列字典中获取对应的任务队列
+            q = self._queues.get(str(task_id))
 
-        # 2.检测队列是否存在，如果不存在则创建队列，并添加缓存键标识
-        if not q:
-            # 3.添加缓存键标识
-            user_prefix = "account" if self.invoke_from in [
-                InvokeFrom.WEB_APP, InvokeFrom.DEBUGGER, InvokeFrom.ASSISTANT_AGENT,
-            ] else "end-user"
+            # 2.检测队列是否存在，如果不存在则创建队列，并添加缓存键标识
+            if not q:
+                # 3.添加缓存键标识
+                user_prefix = "account" if self.invoke_from in [
+                    InvokeFrom.WEB_APP, InvokeFrom.DEBUGGER, InvokeFrom.ASSISTANT_AGENT,
+                ] else "end-user"
 
-            # 4.设置任务对应的缓存键，代表这次任务已经开始了
-            self.redis_client.setex(
-                self.generate_task_belong_cache_key(task_id),
-                1800,
-                f"{user_prefix}-{str(self.user_id)}",
-            )
+                # 4.设置任务对应的缓存键，代表这次任务已经开始了
+                self.redis_client.setex(
+                    self.generate_task_belong_cache_key(task_id),
+                    1800,
+                    f"{user_prefix}-{str(self.user_id)}",
+                )
 
-            # 5.将任务队列添加到队列字典中
-            q = Queue()
-            self._queues[str(task_id)] = q
+                # 5.将任务队列添加到队列字典中
+                q = Queue()
+                self._queues[str(task_id)] = q
 
-        return q
+            return q
 
     @classmethod
     def set_stop_flag(cls, task_id: UUID, invoke_from: InvokeFrom, user_id: UUID) -> None:

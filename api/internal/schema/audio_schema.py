@@ -1,10 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-@Time    : 2024/12/03 9:33
-@Author  : thezehui@gmail.com
-@File    : audio_schema.py
-"""
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileRequired, FileSize, FileAllowed
 from wtforms.fields import StringField

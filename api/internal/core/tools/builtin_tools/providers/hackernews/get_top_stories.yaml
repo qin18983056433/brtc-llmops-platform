@@ -1,0 +1,4 @@
+name: get_top_stories
+label: 热门科技新闻
+description: 获取热门科技新闻和故事元数据，不抓取新闻正文；无需密钥。
+params: []
